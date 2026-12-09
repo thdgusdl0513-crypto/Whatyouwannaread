@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>독서 기록 노트</title>
-<meta name="theme-color" content="#1d3b6e" id="themeColor">
+<meta name="theme-color" content="#90afdf" id="themeColor">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -677,8 +677,58 @@ dialog#setSheet::backdrop{background:rgba(18,18,24,.16)}
 .more a{color:var(--ink)}
 
 /* 편지 */
-body[data-page="letters"] #writers{display:none}
+body[data-page="letters"] #writers,body[data-page="club"] #writers{display:none}
+/* 독서모임 */
+.club-who{margin-top:16px}
+.club-next{margin:26px 0 0;padding:18px;background:var(--paper-hi);border-radius:2px;display:grid;grid-template-columns:78px 1fr;gap:16px;align-items:start;cursor:pointer;border:0;width:100%;text-align:left;color:var(--ink)}
+.club-next .eyebrow{display:block;font-size:11.5px;font-weight:700;color:var(--orange);letter-spacing:.04em}
+.club-next b{display:block;margin-top:4px;font-family:var(--title-font,var(--serif));font-weight:800;font-size:calc(19px * var(--ts,1));line-height:1.35;word-break:keep-all}
+.club-next .who-a{display:block;margin-top:3px;font-family:var(--serif);font-weight:700;font-size:13.5px;color:var(--red)}
+.club-next .when{display:block;margin-top:8px;font-size:12.5px;color:var(--ink-soft)}
+.dday{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;background:var(--ink);color:var(--paper);font-size:11.5px;font-weight:700}
+.club-sec{margin:30px 0 0}
+.club-sec h2{margin:0;padding-bottom:7px;border-bottom:1.5px solid var(--ink);font-family:var(--title-font,var(--serif));font-weight:800;font-size:calc(17px * var(--ts,1));display:flex;justify-content:space-between;align-items:baseline}
+.club-sec h2 span{font-family:var(--sans);font-weight:400;font-size:12px;color:var(--ink-soft)}
+.club-item{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center;width:100%;padding:13px 0;border:0;border-bottom:1px solid var(--rule);background:none;text-align:left;color:var(--ink)}
+.club-item .cover{width:48px}
+.club-item b{display:block;font-family:var(--title-font,var(--serif));font-weight:800;font-size:calc(15.5px * var(--ts,1));line-height:1.35;word-break:keep-all}
+.club-item small{display:block;margin-top:3px;font-size:12px;color:var(--ink-soft);line-height:1.5}
+.club-head{display:grid;grid-template-columns:70px 1fr;gap:14px;align-items:start;margin-bottom:14px}
+.club-head b{display:block;font-family:var(--title-font,var(--serif));font-weight:800;font-size:18px;line-height:1.35;word-break:keep-all}
+.club-head small{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.club-head .acts{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
+.tag-pill{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--ink-faint);border-radius:9px;font-family:var(--sans);font-size:10.5px;font-weight:700;color:var(--ink-soft);vertical-align:2px}
+.topics{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.topic{position:relative;padding:12px 14px 10px 16px;background:var(--paper-hi);border-radius:2px}
+.topic::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:var(--note-to,var(--red))}
+.topic .tw{font-size:12px;font-weight:800;color:var(--ink)}
+.topic .tw small{margin-left:6px;font-weight:400;color:var(--ink-soft)}
+.topic p{margin:5px 0 0;font-family:var(--body-font,var(--serif));font-weight:700;font-size:calc(14.5px * var(--bs,1));line-height:1.7;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.topic .acts{display:flex;gap:14px;justify-content:flex-end;margin-top:4px}
+.mine-field{margin-top:14px}
+.mine-field label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.mine-field label q{font-weight:400;color:var(--ink)}
+.mine-field textarea{display:block;width:100%;min-height:84px;margin-top:6px;padding:10px 12px;border:1.5px solid var(--rule);border-radius:2px;background:var(--paper-hi);resize:vertical;
+  font-family:var(--body-font,var(--serif));font-weight:700;font-size:16px;line-height:1.7;color:var(--ink)}
+.mine-field textarea:focus{outline:none;border-color:var(--ink)}
 .tabs-in{gap:14px}
+/* 장이 다섯 개라 좁은 휴대폰에서는 조금 촘촘하게 */
+.tabs-in{overflow-x:auto;scrollbar-width:none;padding-right:3px}
+.tabs-in::-webkit-scrollbar{display:none}
+.tabs{padding-right:11px}
+@media (max-width:430px){
+  .tabs{padding-left:12px;padding-right:12px}
+  .tabs-in{gap:10px}
+  .tab{font-size:14px}
+  .tab-side{gap:9px}
+  .tab-side button{font-size:11px}
+}
+@media (max-width:389px){
+  .tabs-in{gap:8px}
+  .tab{font-size:13px}
+  .tab-side{gap:7px}
+  .tab-side button{font-size:10.5px}
+}
 .letter-cover{background:var(--paper);margin:0 0 12px;padding:22px 24px 18px;color:var(--ink)}
 .letter-cover > *{position:relative;z-index:1}
 .letter-cover h1{margin:0;font-family:var(--title-font,var(--serif));font-weight:800;font-size:calc(22px * var(--ts,1));letter-spacing:-.01em}
@@ -752,16 +802,151 @@ body[data-page="letters"] #writers{display:none}
   opacity:0;pointer-events:none;transition:opacity .2s;
 }
 #toast.show{opacity:1}
+
+/* 2026-12-09 · 시집 표지 에디션: 색·타이포그래피·장식·반응형 UI */
+:root{--frame:#90afdf;--frame-ink:#23394e;--paper:#a5dbe2;--paper-hi:#d4edf0;--ink:#23394e;--ink-soft:#43586b;--ink-faint:#597080;--ink-ghost:#9bb8c6;--rule:rgba(35,57,78,.23);--red:#415f89;--orange:#466a76;--accent:#355477;--accent-ink:#fffaf1;--bar-bg:#355477;--bar-ink:#fffaf1;--poetry-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%20fill%3D%22none%22%20stroke%3D%22%23243e58%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M24%20136%20Q62%20119%20110%20139%20Q158%20119%20208%20136%20L205%20154%20Q157%20140%20110%20159%20Q62%20141%2024%20154%20Z%20M110%20139%20V159%20M30%20140%20Q65%20128%20104%20145%20M116%20145%20Q158%20129%20201%20140%20M30%20145%20Q67%20134%20103%20150%20M116%20150%20Q158%20135%20200%20145%22%2F%3E%3Cpath%20d%3D%22M160%20131%20Q164%2080%20205%2039%20M178%2086%20Q164%2067%20162%2052%20Q184%2053%20183%2078%20M188%2068%20Q212%2066%20220%2049%20Q201%2048%20191%2064%20M168%20108%20Q149%2096%20147%2080%20Q168%2083%20172%20101%20M175%2093%20Q199%2092%20209%2078%20Q187%2076%20177%2089%20M196%2052%20Q190%2034%20198%2021%20Q208%2034%20201%2044%22%2F%3E%3Cg%20fill%3D%22%23f8f3db%22%3E%3Cpath%20d%3D%22M201%2025%20Q189%2016%20200%2013%20Q201%202%20209%2012%20Q221%2010%20218%2020%20Q228%2026%20216%2030%20Q210%2040%20205%2029%20Q193%2034%20201%2025Z%22%2F%3E%3Ccircle%20cx%3D%22209%22%20cy%3D%2223%22%20r%3D%223%22%2F%3E%3Cpath%20d%3D%22M157%2054%20Q145%2049%20152%2042%20Q149%2031%20160%2035%20Q170%2029%20173%2040%20Q184%2043%20175%2050%20Q178%2060%20167%2057%20Q158%2065%20157%2054Z%22%2F%3E%3Ccircle%20cx%3D%22163%22%20cy%3D%2246%22%20r%3D%223%22%2F%3E%3Cpath%20d%3D%22M216%2053%20Q210%2044%20219%2041%20Q223%2031%20230%2040%20Q239%2041%20235%2050%20Q242%2059%20231%2059%20Q226%2068%20221%2059%20Q211%2063%20216%2053Z%22%2F%3E%3Ccircle%20cx%3D%22225%22%20cy%3D%2251%22%20r%3D%222.5%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M67%2030%20Q49%2049%2063%2066%20Q77%2082%2095%2068%20Q69%2072%2067%2030Z%22%20fill%3D%22%23f9f3d9%22%2F%3E%3Cpath%20d%3D%22M111%2036%20v14%20m-7%20-7%20h14%20M35%2083%20v10%20m-5%20-5%20h10%20M129%2077%20v10%20m-5%20-5%20h10%20M92%20102%20l3%20-6%203%206%206%203%20-6%203%20-3%206%20-3%20-6%20-6%20-3Z%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2247%22%20r%3D%221.5%22%20fill%3D%22%23243e58%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22111%22%20r%3D%221.5%22%20fill%3D%22%23243e58%22%2F%3E%3C%2Fsvg%3E");--measure:880px}
+html{--z:1!important;zoom:1}
+body{background-color:var(--frame);background-image:var(--grain);font-size:15px;line-height:1.65;padding-bottom:100px}
+main{padding:18px 0 30px}
+.tabs{padding:10px 16px 12px;background:var(--frame);border-bottom:1px solid color-mix(in srgb,var(--frame-ink) 16%,transparent)}
+.tabs-in{max-width:var(--measure);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;overflow:visible;padding:0;align-items:center}
+.poetry-brand{grid-column:1/4;grid-row:1;display:flex;align-items:center;gap:10px;color:var(--frame-ink);padding:5px 0 9px;min-width:0}
+.poetry-brand .brand-mark{font-size:25px;line-height:1;flex:none}
+.poetry-brand b{font:800 19px/1.35 var(--serif);display:block;white-space:nowrap}
+.poetry-brand small{display:block;font-size:10px;letter-spacing:.11em;opacity:.75}
+.tab{display:flex;align-items:center;justify-content:center;gap:4px;flex-direction:column;padding:8px 2px 7px;min-height:52px;font-family:var(--sans);font-size:12px;font-weight:500;border:1px solid transparent;border-radius:8px;opacity:.83;white-space:nowrap;grid-row:2}
+.tab .tab-emoji{font-size:18px;line-height:1.3;display:block}
+.tab[aria-current="page"]{opacity:1;background:color-mix(in srgb,var(--paper-hi) 74%,transparent);color:var(--ink);border-color:var(--rule);font-weight:700;box-shadow:0 2px 7px #243e5810}
+.tab-side{grid-column:4/6;grid-row:1;justify-self:end;gap:9px;margin:0;padding-bottom:8px}
+.tab-side button{font-size:11px;text-decoration:none;opacity:1;padding:5px 0}
+.tab-side button[data-settings]::before{content:'⚙ ';font-size:13px}
+.tab-side button.bell{width:25px;height:28px}
+.poetry-aside{display:none}
+.writers{gap:7px;margin:0 auto 14px;width:calc(100% - 32px);max-width:var(--measure);justify-content:flex-start}
+.writers button{padding:7px 19px;border:1px solid color-mix(in srgb,var(--frame-ink) 22%,transparent);border-radius:24px;opacity:.86;font-size:15px;min-height:40px}
+.writers button::before{content:'✿ ';font-size:12px}
+.writers button[aria-pressed=true]{background:var(--paper-hi);color:var(--ink);border-color:var(--rule);opacity:1;box-shadow:0 2px 7px #243e5810}
+.paper,.leaves{width:calc(100% - 32px);max-width:var(--measure)}
+.paper{padding:22px 24px 30px;min-height:0;border:1px solid var(--ink);border-radius:3px;box-shadow:3px 5px 0 color-mix(in srgb,var(--frame-ink) 10%,transparent),0 12px 36px #263b5520;isolation:isolate}
+.paper::after,.leaf::after,.diary-cover::after,.letter-cover::after,.envelope::after{opacity:.16;border-radius:inherit}
+.paper > *{position:relative;z-index:1}
+.head{position:relative;padding:0 0 18px;border-bottom:1px solid var(--rule)}
+.head .series,.paper > .series{padding:0;font-family:var(--serif);font-size:11px;letter-spacing:.06em;color:var(--ink-soft)}
+.series::before{content:'✦ ';color:var(--red)}
+.head h1{margin:30px 0 0}
+.head h1 button{font-weight:700;font-size:calc(clamp(24px,4vw,38px)*var(--ts,1));line-height:1.5;letter-spacing:-.045em}
+.byline{font-weight:700;letter-spacing:.09em;color:var(--red)}
+#pageBooks .head,#pageClub .head{padding-right:clamp(90px,28%,205px);min-height:200px}
+#pageBooks .head::before,#pageClub .head::before{content:'';position:absolute;right:0;bottom:14px;width:clamp(88px,29%,205px);height:150px;background:var(--poetry-art) center bottom/contain no-repeat;pointer-events:none;opacity:.82}
+#pageBooks .head .series,#pageClub .head .series{margin-right:calc(-1 * clamp(90px,28%,205px))}
+#pageBooks .head:has(.plate:not([hidden])){padding-right:0}
+#pageBooks .head:has(.plate:not([hidden]))::before{display:none}
+#pageBooks .head:has(.plate:not([hidden])) .series{margin-right:0}
+#pageClub .head:has(.club-who:not([hidden])){padding-right:0}
+#pageClub .head:has(.club-who:not([hidden]))::before{display:none}
+#pageClub .head:has(.club-who:not([hidden])) .series{margin-right:0}
+.plate{border-radius:3px;max-width:520px;box-shadow:0 5px 16px #263b5522}
+.tally{font-size:12.5px;line-height:1.65}
+.head .tally:not([hidden]){display:table;background:var(--paper-hi);border:1px solid var(--rule);border-radius:5px;padding:7px 10px;margin-top:19px}
+.find{position:relative;margin-top:21px}
+.find::before{content:'⌕';position:absolute;left:13px;top:5px;font-size:24px;pointer-events:none;color:var(--ink-soft)}
+.find input{background:var(--paper-hi);border:1px solid var(--rule);border-radius:24px;padding:10px 14px 10px 39px;min-height:44px}
+#shelf{display:grid;grid-template-columns:1fr;gap:12px;align-content:start}
+.year{grid-column:1/-1;margin:25px 0 0;padding:0 0 9px;border-bottom:1px solid var(--rule)}
+.year h2::before{content:'❧ ';color:var(--red);font-size:21px}
+.entry{min-width:0;grid-template-columns:72px minmax(0,1fr);gap:15px;padding:16px;background:var(--paper-hi);border:1px solid var(--rule);border-radius:8px;box-shadow:0 3px 7px #243e580b}
+.entry .cover{width:72px;border-radius:2px 4px 4px 2px;box-shadow:2px 3px 7px #243e5830}
+.cover-gen{border:1px solid var(--rule)}
+.cover-gen::after{content:'✦';font-size:12px;margin-top:auto;margin-bottom:5px;text-align:center;color:var(--red)}
+.entry-title{font-weight:800;line-height:1.5}
+.entry-review{line-height:1.85;font-weight:400}
+.entry-no{color:var(--ink-soft);font-family:var(--serif);font-weight:700}
+.kyobo-link{font-size:11.5px;color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
+.kyobo-link::after{content:' ↗'}
+.empty{grid-column:1/-1;margin:20px 0 0;padding:26px 16px;text-align:center;border:1px dashed var(--rule);border-radius:8px;background:color-mix(in srgb,var(--paper-hi) 72%,transparent)}
+.empty::before{content:'📖';display:block;font-size:29px;margin-bottom:12px}
+.imprint{margin-top:32px;padding-top:10px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center}
+.imprint::after{content:'❦  ·  ✧  ·  ❦';font-family:var(--serif);font-size:14px;color:var(--ink-soft);letter-spacing:3px;pointer-events:none}
+.imprint button{text-decoration:none;font-size:12px}
+.leaves .imprint::after{color:var(--frame-ink)}
+.diary-cover,.letter-cover{padding:24px 26px;margin-bottom:16px;border:1px solid var(--ink);border-radius:3px;box-shadow:3px 4px 0 #243e5815;overflow:hidden}
+.diary-cover h1 button::before{content:'🌙  ';font-size:19px}
+.letter-cover h1::before{content:'💌  ';font-size:19px}
+.diary-cover h1 button,.letter-cover h1{font-size:calc(24px * var(--ts,1));line-height:1.5}
+.leaf{border:1px solid var(--rule);border-radius:8px;margin-bottom:16px;box-shadow:0 4px 13px #243e5815}
+.leaf:first-child::before{background:none;filter:none;transform:none;opacity:.8;width:70px;height:60px;background-image:var(--poetry-art);background-size:contain;background-repeat:no-repeat;right:18px;top:16px}
+.leaf-open{padding:32px 28px 36px;min-height:245px}
+.leaf-date::before{content:'✧  '}.leaf-date::after{content:'  ✧'}
+.leaf-text{margin-top:32px;line-height:1.95;font-weight:400}
+.leaf-sign::before{content:'—  '}
+.note,.topic{border-radius:7px;border:1px solid var(--rule);box-shadow:none}
+.note-to::before{content:'♡  '}
+.envelope{border:1px solid var(--rule);border-radius:8px;box-shadow:0 3px 8px #243e5811}
+.env-ico{border-radius:5px}.env-ico i{background:var(--red);box-shadow:0 0 0 2px var(--rule)}
+.seg2,.seg{border-radius:7px;border-color:var(--rule)}
+.stat-head{margin-top:25px}.stat-head h1::before{content:'✦  ';color:var(--red);font-size:.62em}
+.tiles{gap:9px;border:0}.tile,.tile:first-child{padding:13px 10px;border:1px solid var(--rule);border-radius:7px;background:var(--paper-hi);min-width:0}
+.tile b{font-size:clamp(20px,4vw,29px)}.tile span{word-break:keep-all}
+.stat-sec{margin-top:28px;padding:18px 16px;border:1px solid var(--rule);border-radius:8px;background:var(--paper-hi)}
+.stat-sec > h2,.club-sec h2{border-bottom:1px solid var(--rule);gap:8px}
+.stat-sec > h2::before{content:'✧';margin-right:5px;color:var(--red)}
+.stat-sec > h2 small{margin-left:auto;text-align:right}
+.club-next{border-radius:8px;border:1px solid var(--rule)}
+.club-next .eyebrow::before{content:'📚  '}
+.club-item{padding:12px;background:var(--paper-hi);border:1px solid var(--rule);border-radius:7px;margin-top:8px}
+.bar{background:var(--frame);border-top:1px solid color-mix(in srgb,var(--frame-ink) 15%,transparent);padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.bar button{max-width:var(--measure);border-radius:8px;box-shadow:0 4px 12px #243e5820;background:var(--accent);color:var(--accent-ink);height:53px;letter-spacing:0}
+.bar button::before{content:'✎  ';font-size:20px}
+body[data-page=diary] .bar button::before{content:'🌙  '}body[data-page=letters] .bar button::before{content:'✉  '}body[data-page=club] .bar button::before{content:'📚  '}
+dialog.sheet{border:1px solid var(--rule);border-radius:15px 15px 0 0;max-width:580px;background:var(--paper);box-shadow:0 -6px 30px #243e5830}
+dialog.sheet::backdrop{background:#1d304c66}
+.sheet-head{padding:20px 24px 14px;border-bottom:1px solid var(--rule);margin-bottom:16px}
+.sheet-head h2::before{content:'✦  ';font-size:14px;color:var(--red)}
+.sheet-close{padding:6px 12px;border:1px solid var(--rule);border-radius:20px;white-space:nowrap}
+.seek,.font-preview,.mailrow .push,.diag{border-radius:8px;border:1px solid var(--rule)}
+.seek-row input,.mailrow input,.more .row input,.fontrow select,.mine-field textarea{border:1px solid var(--rule);border-radius:7px;background-color:var(--paper-hi)}
+.field input,.field textarea{border-bottom:1px solid var(--rule);padding:10px 8px;background:color-mix(in srgb,var(--paper-hi) 55%,transparent);border-radius:5px 5px 0 0}
+.letter-paper input,.letter-paper textarea{background:transparent;border-radius:0}
+.btn-main,.btn-line,.seek-row button,.more .row button,.mailrow .row button,.note-form button,.targets button,.who button,.draft-link{border-radius:7px}
+.set h3::before{content:'❧  ';color:var(--red)}
+.poetry-preset{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:13px 14px;margin:0 0 14px;border:1px solid var(--rule);border-radius:8px;background:var(--paper-hi);color:var(--ink)}
+.poetry-preset .sample{display:block;width:36px;height:47px;flex:none;background:#90afdf;border:1px solid #263b55;padding:5px;box-shadow:2px 2px 0 #263b5522}
+.poetry-preset .sample i{display:grid;place-items:center;width:100%;height:100%;background:#a5dbe2;border:1px solid #263b55;font-style:normal;color:#263b55}
+.poetry-preset b{display:block;font:800 15px var(--serif)}.poetry-preset small{display:block;font-size:11px;color:var(--ink-soft);margin-top:3px}
+#toast{border-radius:9px;background:#253b52;color:#fffaf1}
+.alarm{top:calc(125px + env(safe-area-inset-top,0px))}.alarm button{border-radius:9px}
+@media(min-width:700px){#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.paper{padding:30px 36px 32px}.head{padding-bottom:24px}#pageBooks .head,#pageClub .head{min-height:225px}.leaf-open{padding:36px 52px 44px}.stat-sec{padding:22px}.entry{padding:19px}.tab{flex-direction:row;gap:8px;font-size:14px}.tab-side button{font-size:12px}}
+@media(min-width:1000px){
+  body{padding-left:236px;padding-bottom:104px}
+  .tabs{position:fixed;inset:0 auto 0 0;width:236px;padding:29px 19px;background:color-mix(in srgb,var(--frame) 90%,var(--frame-ink));border-right:1px solid color-mix(in srgb,var(--frame-ink) 22%,transparent);border-bottom:0;overflow-y:auto}
+  .tabs-in{display:flex;flex-direction:column;align-items:stretch;gap:9px;min-height:100%}
+  .poetry-brand{padding:4px 7px 23px;border-bottom:1px solid color-mix(in srgb,var(--frame-ink) 26%,transparent);margin-bottom:10px;flex-direction:column;align-items:flex-start;gap:13px}
+  .poetry-brand .brand-mark{font-size:34px}.poetry-brand b{font-size:24px}.poetry-brand small{font-size:11px}
+  .tab{justify-content:flex-start;min-height:48px;padding:9px 13px;gap:13px;font-size:14px}
+  .tab-side{justify-content:space-between;order:2;border-top:1px solid color-mix(in srgb,var(--frame-ink) 26%,transparent);margin-top:auto;padding:17px 5px 0;flex-wrap:wrap}
+  .poetry-aside{display:block;order:1;color:var(--frame-ink);padding:12px 8px 15px;margin-top:12px;font-family:var(--serif);font-size:13px;line-height:1.8;word-break:keep-all}
+  .poetry-aside::before{content:'';display:block;width:100%;height:112px;background:var(--poetry-art) center/contain no-repeat;opacity:.8;margin-bottom:9px}
+  .poetry-aside span{display:block;font-size:10px;letter-spacing:.15em;margin-bottom:7px;opacity:.8}
+  main{padding:30px 20px 34px}.paper,.leaves,.writers{width:100%}.bar{left:236px;padding-left:28px;padding-right:28px}
+  .alarm{left:calc(50% + 118px);top:22px}#toast{left:calc(50% + 118px)}
+  dialog.sheet{inset:0;margin:auto;max-height:88dvh;border-radius:15px}dialog#setSheet{max-height:88dvh}
+}
+@media(max-width:389px){.tabs{padding-left:10px;padding-right:10px}.tabs-in{gap:3px}.poetry-brand{gap:5px}.poetry-brand b{font-size:16px}.poetry-brand .brand-mark{font-size:21px}.poetry-brand small{font-size:9px}.tab-side{gap:5px}.tab-side button{font-size:10px}.paper{padding:18px 17px 24px}.head h1 button{font-size:calc(23px * var(--ts,1))}.entry{grid-template-columns:60px minmax(0,1fr);padding:12px;gap:12px}.entry .cover{width:60px}.stat-sec{padding:12px}.tile,.tile:first-child{padding:10px 6px}}
+@media(prefers-reduced-motion:no-preference){.tab,.entry,.bar button,.writers button,.club-item{transition:background-color .18s,box-shadow .18s}.entry:hover,.club-item:hover{box-shadow:0 4px 13px #243e5825}.bar button:hover{filter:brightness(1.06)}}
+
 </style>
 </head>
 <body data-page="books">
 
 <nav class="tabs" aria-label="노트의 장">
   <div class="tabs-in">
-    <button type="button" class="tab" data-go="books" aria-current="page">독서 기록</button>
-    <button type="button" class="tab" data-go="diary">하루 일기</button>
-    <button type="button" class="tab" data-go="letters">편지</button>
-    <button type="button" class="tab" data-go="stats">통계</button>
+    <div class="poetry-brand"><span class="brand-mark" aria-hidden="true">📖</span><div><b>문장이 머무는 곳</b><small>THE READING NOTE</small></div></div>
+    <button type="button" class="tab" data-go="books" aria-current="page"><span class="tab-emoji" aria-hidden="true">📚</span><span>독서 기록</span></button>
+    <button type="button" class="tab" data-go="diary"><span class="tab-emoji" aria-hidden="true">🌙</span><span>하루 일기</span></button>
+    <button type="button" class="tab" data-go="letters"><span class="tab-emoji" aria-hidden="true">💌</span><span>편지</span></button>
+    <button type="button" class="tab" data-go="club"><span class="tab-emoji" aria-hidden="true">☕</span><span>모임</span></button>
+    <button type="button" class="tab" data-go="stats"><span class="tab-emoji" aria-hidden="true">✦</span><span>통계</span></button>
+    <div class="poetry-aside" aria-hidden="true"><span>❦ &nbsp; 작은 서재</span>읽었던 책과 지나온 하루,<br>마음에 남은 문장을 모아.</div>
     <div class="tab-side">
       <button type="button" id="syncBtn">시트 연결</button>
       <button type="button" data-settings>설정</button>
@@ -858,6 +1043,23 @@ body[data-page="letters"] #writers{display:none}
     </header>
     <div class="warnband" id="warnBand" hidden role="button" tabindex="0"></div>
     <div id="leafStack"></div>
+    <footer class="imprint">
+      <button type="button" data-settings>설정과 사용법</button>
+    </footer>
+  </section>
+
+  <!-- 독서모임 -->
+  <section class="paper" id="pageClub" aria-label="독서모임" hidden>
+    <header class="head">
+      <p class="series">독서모임<b id="clubNo">000</b></p>
+      <h1 style="margin-top:34px;font-family:var(--title-font,var(--serif));font-weight:800;font-size:calc(clamp(24px,7vw,30px) * var(--ts,1));line-height:1.35;letter-spacing:-.02em">함께 읽는 책장</h1>
+      <p class="byline" id="clubByline"></p>
+      <div class="club-who" id="clubWho" hidden>
+        <p class="tally" style="margin:0">발제문과 내 기록을 쓰려면 이 휴대폰이 누구 것인지 한 번만 골라 주세요.</p>
+        <div class="who" id="clubWhoBtns" style="margin-top:10px"></div>
+      </div>
+    </header>
+    <div id="clubBody"></div>
     <footer class="imprint">
       <button type="button" data-settings>설정과 사용법</button>
     </footer>
@@ -1120,6 +1322,7 @@ body[data-page="letters"] #writers{display:none}
 
     <section class="set">
       <h3>색 바꾸기</h3>
+      <button type="button" id="poetryPreset" class="poetry-preset"><span class="sample" aria-hidden="true"><i>❧</i></span><span><b>시집 표지 테마 적용</b><small>현재 기록자의 독서·일기·편지 색상을 함께 변경</small></span></button>
       <p class="sheet-note" id="colorNote"></p>
       <div class="targets" id="targets"></div>
       <div class="sv" id="sv" tabindex="0" role="slider" aria-label="색의 진하기와 밝기"><i id="svDot"></i></div>
@@ -1179,6 +1382,8 @@ body[data-page="letters"] #writers{display:none}
         <dd>메일과 휴대폰 푸시 가운데 하나만 켜도 됩니다. 앱을 배포한 구글 계정과 같은 주소로 받으면 Gmail이 ‘내가 보낸 메일’로 여겨 알림을 울리지 않을 수 있으니, 그 사람은 휴대폰 푸시를 함께 켜 두는 것이 좋습니다. ① 새 Code.gs를 붙여 넣고 ‘배포 관리’에서 기존 배포를 ‘새 버전’으로 수정합니다. ② Apps Script 편집기 위쪽 함수 목록에서 testMail을 골라 ▶실행을 누르고 권한을 허용합니다(처음 한 번만). ③ 앱 설정의 ‘메일 알림’에 각자 메일 주소를 적고 ‘저장’을 누른 뒤 ‘시험 메일 보내기’로 메일이 오는지 확인합니다. 메일이 안 보이면 스팸함도 확인해 주세요.</dd>
         <dt>임시저장</dt>
         <dd>일기나 편지를 쓰다가 ‘임시저장’을 누르면 저장되지 않은 채로 남겨 둘 수 있습니다. 하루 일기와 편지 장 표지의 ‘임시저장한 일기’, ‘임시저장한 편지’를 누르면 모아 보고, 이어 쓰거나 이미지로 저장하거나 지울 수 있습니다. 임시저장한 글은 이 휴대폰에만 남습니다.</dd>
+        <dt>모임</dt>
+        <dd>맨 위 ‘모임’ 장에서 아래 ‘모임 책 정하기’를 눌러 함께 읽을 책을 정합니다. 모임 날짜를 적으면 다음 모임까지 남은 날이 보입니다. 책을 누르면 ‘발제문’과 ‘내 기록’이 열립니다. 발제문은 두 사람이 함께 보고, 내 기록은 앱에서 쓴 사람에게만 보입니다. 내 기록은 시트의 ‘송현 내 기록’, ‘유정 내 기록’ 탭에 따로 저장됩니다.</dd>
         <dt>편지</dt>
         <dd>편지를 열고 ‘이미지로 저장’을 누르면 편지지 색과 글씨체 그대로 그림 파일로 저장됩니다. 휴대폰에서는 공유 창에서 ‘이미지 저장’을 고르면 사진첩에 들어갑니다. 편지 장의 배경과 편지지 색은 설정의 ‘색 바꾸기’에서 ‘편지 배경’, ‘편지지’를 골라 바꿉니다. 맨 위 ‘편지’ 장에서 아래 버튼을 눌러 상대에게 편지를 씁니다. 받은 편지는 봉투로 도착하고, 열어 보면 보낸 쪽 ‘보낸 편지’에 ‘읽음’이 표시됩니다. 새 편지가 오면 종 알림과 메일 알림이 함께 옵니다. 편지는 시트의 ‘송현에게 온 편지’, ‘유정에게 온 편지’ 탭에 쌓입니다.</dd>
         <dt>한마디 알림</dt>
@@ -1211,6 +1416,77 @@ body[data-page="letters"] #writers{display:none}
 <input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" hidden>
 <div id="toast" role="status" aria-live="polite"></div>
 <div class="alarm" id="alarm" role="status" aria-live="polite"><button type="button" id="alarmBtn"><b id="alarmWho"></b><span id="alarmText"></span><small id="alarmHint">눌러서 일기에서 보기</small></button></div>
+
+<!-- 모임 책 정하기 -->
+<dialog class="sheet" id="clubBookSheet" aria-labelledby="clubBookSheetTitle">
+  <div class="sheet-head">
+    <h2 id="clubBookSheetTitle">모임 책 정하기</h2>
+    <button type="button" class="sheet-close" data-close>닫기</button>
+  </div>
+  <div class="sheet-body">
+    <div class="seek" id="cSeek">
+      <label for="cq">책 찾기</label>
+      <div class="seek-row">
+        <input id="cq" type="search" placeholder="제목 일부, 저자, 출판사, ISBN" autocomplete="off" enterkeyhint="search">
+        <button type="button" id="cSeekBtn">찾기</button>
+      </div>
+      <p class="seek-status" id="cStatus" hidden></p>
+      <ul class="results" id="cResults" hidden></ul>
+    </div>
+    <form id="clubBookForm" novalidate>
+      <div class="field">
+        <label for="cTitle">제목</label>
+        <input id="cTitle" class="big" type="text" maxlength="120" autocomplete="off">
+      </div>
+      <div class="pair">
+        <div class="field">
+          <label for="cAuthor">저자</label>
+          <input id="cAuthor" type="text" maxlength="80" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="cDate">모임 날짜</label>
+          <input id="cDate" type="date">
+        </div>
+      </div>
+      <div class="field">
+        <span class="label">구분</span>
+        <div class="seg2" id="cStatusSeg" role="group" aria-label="구분" style="margin-top:6px">
+          <button type="button" data-st="next" aria-pressed="true">다음 책 (발제 준비)</button>
+          <button type="button" data-st="done" aria-pressed="false">함께 읽은 책</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-line warn" id="cDeleteBtn" hidden>책 삭제</button>
+        <button type="submit" class="btn-main">책장에 꽂기</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<!-- 모임 책 한 권: 발제문과 내 기록 -->
+<dialog class="sheet" id="clubSheet" aria-labelledby="clubSheetTitle">
+  <div class="sheet-head">
+    <h2 id="clubSheetTitle">모임 책</h2>
+    <button type="button" class="sheet-close" data-close>닫기</button>
+  </div>
+  <div class="sheet-body">
+    <div class="club-head" id="clubHead"></div>
+    <div class="seg2" id="clubSeg" role="group" aria-label="보기">
+      <button type="button" data-cv="topics" aria-pressed="true">발제문 · 함께 보기</button>
+      <button type="button" data-cv="mine" aria-pressed="false">내 기록 · 나만 보기</button>
+    </div>
+    <div id="clubTopics">
+      <p class="sheet-note" style="margin-top:4px">모임 전에 각자 가져갈 질문을 올려 두세요. 두 사람 모두 볼 수 있습니다.</p>
+      <ul class="topics" id="topicList"></ul>
+      <div class="mine-field" style="margin-top:4px">
+        <label for="topicText" id="topicLabel">내 발제문</label>
+        <textarea id="topicText" maxlength="1000" placeholder="예: 주인공이 끝내 떠나지 않은 이유는 두려움일까, 책임일까?"></textarea>
+      </div>
+      <div class="actions" style="margin-top:10px"><button type="button" class="btn-main" id="topicSave">발제문 올리기</button></div>
+    </div>
+    <div id="clubMine" hidden></div>
+  </div>
+</dialog>
 
 <!-- 편지 읽기 -->
 <dialog class="sheet" id="letterSheet" aria-labelledby="letterSheetTitle">
@@ -1287,7 +1563,7 @@ body[data-page="letters"] #writers{display:none}
 (function () {
   'use strict';
 
-  var VERSION = '11월 26일 서른한 번째 판';
+  var VERSION = '12월 9일 · 시집 표지 에디션';
   var KEY = 'dokseo-note-v1';
   var SYNC_KEY = KEY + '-sync';
   var PAGE_KEY = KEY + '-page';
@@ -1359,14 +1635,14 @@ body[data-page="letters"] #writers{display:none}
   var OLD_TITLE = '서랍에 읽은 책을 넣어 두었다';
   var OLD_BYLINE = '나의 독서록';
   var DEFAULT_THEME = {
-    books: { frame: '#1d3b6e', paper: '#dcc6a2' },
-    diary: { frame: '#e3e2de', paper: '#f2f1ee' },
-    letters: { frame: '#e3e2de', paper: '#f2f1ee' }
+    books: { frame: '#90afdf', paper: '#a5dbe2' },
+    diary: { frame: '#a2b9d9', paper: '#e7eef3' },
+    letters: { frame: '#a7bfdc', paper: '#f6f2e9' }
   };
-  var DARK_INK = '#211c18';
+  var DARK_INK = '#23394e';
   var LIGHT_INK = '#f3ecdf';
   var SWATCHES = [
-    ['남색', '#1d3b6e'], ['베이지', '#dcc6a2'], ['하늘', '#5b8fcf'], ['벤치 파랑', '#3f6fa3'],
+    ['시집 파랑', '#90afdf'], ['시집 민트', '#a5dbe2'], ['편지지', '#f6f2e9'], ['남색', '#1d3b6e'], ['베이지', '#dcc6a2'], ['하늘', '#5b8fcf'], ['벤치 파랑', '#3f6fa3'],
     ['호수', '#b7cfc9'], ['풀빛', '#7a9a4e'], ['버터', '#edd28a'], ['금잔화', '#e39a2d'],
     ['토마토', '#c8402c'], ['연보라', '#c3b2e0'], ['흰 종이', '#f2f1ee'], ['먹색', '#2b2926']
   ];
@@ -1386,7 +1662,10 @@ body[data-page="letters"] #writers{display:none}
     books: [],
     diary: [],
     notes: [],
-    letters: []
+    letters: [],
+    clubBooks: [],
+    topics: [],
+    mynotes: []
   };
   var sync = { url: '', password: '', outbox: [], last: 0 };
   var photo = '';
@@ -1507,6 +1786,12 @@ body[data-page="letters"] #writers{display:none}
       });
       // 예전 판에는 편지 색이 없었다. 그때는 하루 일기 색을 그대로 이어받아 보이던 모습을 지킨다.
       if (!t.letters) out.letters = { frame: out.diary.frame, paper: out.diary.paper };
+      var previous = {books:['#1d3b6e','#dcc6a2'],diary:['#e3e2de','#f2f1ee'],letters:['#e3e2de','#f2f1ee']};
+      Object.keys(previous).forEach(function(p){
+        if (out[p].frame.toLowerCase() === previous[p][0] && out[p].paper.toLowerCase() === previous[p][1]) {
+          out[p] = {frame:DEFAULT_THEME[p].frame,paper:DEFAULT_THEME[p].paper};
+        }
+      });
     }
     return out;
   }
@@ -1518,8 +1803,8 @@ body[data-page="letters"] #writers{display:none}
     var dark = ink === LIGHT_INK;
     var frameInk = readable(frame);
     var split = contrast(frame, paper) >= 2.2;      // 배경과 내용이 뚜렷이 다른가
-    var red = dark ? '#f2a593' : '#ad3421';
-    var orange = dark ? '#f0b27c' : '#c2531a';
+    var red = dark ? '#f2c8ae' : '#415f89';
+    var orange = dark ? '#b8e1d9' : '#466a76';
     if (contrast(paper, red) < 2.6) red = ink;
     if (contrast(paper, orange) < 2.2) orange = ink;
 
@@ -1535,8 +1820,10 @@ body[data-page="letters"] #writers{display:none}
     s.setProperty('--rule', alpha(ink, 0.2));
     s.setProperty('--red', red);
     s.setProperty('--orange', orange);
-    s.setProperty('--accent', split ? frame : ink);
-    s.setProperty('--accent-ink', split ? frameInk : paper);
+    var accent = split ? frame : ink;
+    if (contrast(accent, paper) < 3) accent = ink;
+    s.setProperty('--accent', accent);
+    s.setProperty('--accent-ink', readable(accent));
     s.setProperty('--bar-bg', split ? paper : ink);
     s.setProperty('--bar-ink', split ? ink : paper);
     // ‘송현에게/유정에게’ 글씨: 하루 일기 배경색. 너무 옅어 안 보이면 같은 색조로 읽힐 만큼만 진하게.
@@ -1565,6 +1852,9 @@ body[data-page="letters"] #writers{display:none}
           if (Array.isArray(d.diary)) store.diary = d.diary.map(cleanDiary).filter(Boolean);
           if (Array.isArray(d.notes)) store.notes = d.notes.map(cleanNote).filter(Boolean);
           if (Array.isArray(d.letters)) store.letters = d.letters.map(cleanLetter).filter(Boolean);
+          if (Array.isArray(d.clubBooks)) store.clubBooks = d.clubBooks.map(cleanClubBook).filter(Boolean);
+          if (Array.isArray(d.topics)) store.topics = d.topics.map(cleanTopic).filter(Boolean);
+          if (Array.isArray(d.mynotes)) store.mynotes = d.mynotes.map(cleanMyNote).filter(Boolean);
           if (typeof d.title === 'string' && d.title.trim()) store.title = d.title;
           if (typeof d.byline === 'string') store.byline = d.byline;
           if (typeof d.sign === 'string') store.sign = d.sign;
@@ -1697,6 +1987,61 @@ body[data-page="letters"] #writers{display:none}
     };
   }
 
+  /* ---------- 독서모임 기록 정리 ---------- */
+  function cleanClubBook(b) {
+    if (!b || typeof b !== 'object') return null;
+    var title = str(b.title, 120);
+    if (!title) return null;
+    var thumb = str(b.thumb, 500);
+    if (!/^https:\/\//.test(thumb)) thumb = '';
+    var created = Number(b.createdAt) || Date.now();
+    return {
+      id: str(b.id, 40) || newId('c'),
+      title: title, author: str(b.author, 80), publisher: str(b.publisher, 60),
+      isbn: str(b.isbn, 20).replace(/[^0-9Xx]/g, ''), thumb: thumb,
+      date: validDate(b.date), status: b.status === 'done' ? 'done' : 'next',
+      by: WRITERS.indexOf(b.by) !== -1 ? b.by : '',
+      createdAt: created, updatedAt: Number(b.updatedAt) || created
+    };
+  }
+  function cleanTopic(t) {
+    if (!t || typeof t !== 'object') return null;
+    var text = (t.text == null ? '' : String(t.text)).replace(/\r\n?/g, '\n').trim().slice(0, 1000);
+    var bookId = str(t.bookId, 40);
+    if (!text || !bookId) return null;
+    var created = Number(t.createdAt) || Date.now();
+    return {
+      id: str(t.id, 40) || newId('q'), bookId: bookId,
+      writer: WRITERS.indexOf(t.writer) !== -1 ? t.writer : WRITERS[0],
+      text: text, createdAt: created, updatedAt: Number(t.updatedAt) || created
+    };
+  }
+  function cleanOps(v) {
+    var o = v;
+    if (typeof v === 'string') { try { o = v ? JSON.parse(v) : {}; } catch (e) { o = {}; } }
+    var out = {};
+    if (o && typeof o === 'object') Object.keys(o).slice(0, 60).forEach(function (k) {
+      var t = o[k] == null ? '' : String(o[k]).replace(/\r\n?/g, '\n').slice(0, 3000);
+      if (t.trim()) out[str(k, 40)] = t;
+    });
+    return out;
+  }
+  function longText(v) { return (v == null ? '' : String(v)).replace(/\r\n?/g, '\n').slice(0, 5000); }
+  function cleanMyNote(n) {
+    if (!n || typeof n !== 'object') return null;
+    var bookId = str(n.bookId, 40);
+    var w = WRITERS.indexOf(n.writer) !== -1 ? n.writer : '';
+    if (!bookId || !w) return null;
+    var rec = {
+      id: str(n.id, 60) || ('mn_' + w + '_' + bookId), writer: w, bookId: bookId,
+      quote: longText(n.quote), ops: JSON.stringify(cleanOps(n.ops)), others: longText(n.others), mine: longText(n.mine),
+      updatedAt: Number(n.updatedAt) || Date.now()
+    };
+    if (rec.ops === '{}') rec.ops = '';
+    if (!rec.quote.trim() && !rec.ops && !rec.others.trim() && !rec.mine.trim()) return null;
+    return rec;
+  }
+
   function cleanRating(v) {
     var n = Math.round((parseFloat(v) || 0) * 2) / 2;
     return Math.max(0, Math.min(5, n));
@@ -1781,15 +2126,16 @@ body[data-page="letters"] #writers{display:none}
   /* ---------- 장 넘기기 ---------- */
   var lettersPrevWriter = null;
   function setPage(p, keepScroll) {
-    page = p === 'diary' || p === 'stats' || p === 'letters' ? p : 'books';
+    page = p === 'diary' || p === 'stats' || p === 'letters' || p === 'club' ? p : 'books';
     document.body.setAttribute('data-page', page);
     $('pageBooks').hidden = page !== 'books';
     $('pageDiary').hidden = page !== 'diary';
     $('pageStats').hidden = page !== 'stats';
     $('pageLetters').hidden = page !== 'letters';
-    // 편지 장은 이름 고르기가 없으니, 색과 글씨체를 이 휴대폰 주인 것으로 맞춘다.
+    $('pageClub').hidden = page !== 'club';
+    // 편지·모임 장은 이름 고르기가 없으니, 색과 글씨체를 이 휴대폰 주인 것으로 맞춘다.
     // 다른 장으로 돌아가면 보던 이름을 되돌린다.
-    if (page === 'letters' && me) {
+    if ((page === 'letters' || page === 'club') && me) {
       if (writer !== me) { lettersPrevWriter = writer; writer = me; }
     } else if (lettersPrevWriter) {
       writer = lettersPrevWriter;
@@ -1799,6 +2145,7 @@ body[data-page="letters"] #writers{display:none}
     }
     if (page === 'stats') renderStats();
     if (page === 'letters') renderLetters();
+    if (page === 'club') renderClub();
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
       if (t.getAttribute('data-go') === page) t.setAttribute('aria-current', 'page');
       else t.removeAttribute('aria-current');
@@ -1836,6 +2183,7 @@ body[data-page="letters"] #writers{display:none}
 
   function updateBarLabel() {
     if (page === 'letters') { $('addBtn').textContent = me ? otherOf(me) + '에게 편지 쓰기' : '편지 쓰기'; return; }
+    if (page === 'club') { $('addBtn').textContent = '모임 책 정하기'; return; }
     $('addBtn').textContent = page !== 'diary'
       ? bookLabel(writer)
       : writer + '의 오늘 일기 ' + (todayEntry() ? '고치기' : '쓰기');
@@ -1851,6 +2199,7 @@ body[data-page="letters"] #writers{display:none}
     renderDiary();
     renderStats();
     renderLetters();
+    renderClub();
     updateBarLabel();
     updateSyncLabel();
     Array.prototype.forEach.call(document.querySelectorAll('.storage-notice'), function (n) {
@@ -1995,7 +2344,7 @@ body[data-page="letters"] #writers{display:none}
     var band = $('warnBand'), msg = '';
     if (!sync.url) {
       if (store.notes.length) msg = '시트에 연결되어 있지 않아 한마디가 이 휴대폰에만 남아 있습니다. <u>시트 연결</u>을 눌러 주세요.';
-    } else if (serverInfo && (!serverInfo.hasNotes || (lettersOld && store.letters.length))) {
+    } else if (serverInfo && (!serverInfo.hasNotes || (lettersOld && store.letters.length) || (clubOld && store.clubBooks.length))) {
       msg = '시트의 Apps Script가 예전 판이라 한마디가 상대에게 가지 않습니다. <u>연결 점검</u>을 눌러 안내를 따라 주세요.';
     } else if (syncState === 'fail') {
       msg = '시트에 닿지 않아 한마디를 주고받지 못하고 있습니다. <u>연결 점검</u>을 눌러 주세요.';
@@ -2510,6 +2859,300 @@ body[data-page="letters"] #writers{display:none}
     setPage('letters', true);
     renderLetters();
     toast(sync.url ? l.to + '에게 편지를 보냈습니다.' : l.to + '에게 편지를 썼습니다. 시트에 연결해야 상대에게 갑니다.');
+  }
+
+  /* ---------- 독서모임 ---------- */
+  function parseDay(iso) { var p = iso.split('-'); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
+  function ddayText(iso) {
+    if (!iso) return '';
+    var t = parseDay(today()), d = parseDay(iso);
+    var n = Math.round((d - t) / 86400000);
+    return n === 0 ? '오늘' : n > 0 ? 'D-' + n : (-n) + '일 지남';
+  }
+  function topicsOf(bookId) {
+    return store.topics.filter(function (t) { return t.bookId === bookId; }).sort(function (a, b) { return a.createdAt - b.createdAt; });
+  }
+  function myNoteRec(bookId) {
+    if (!me) return null;
+    var id = 'mn_' + me + '_' + bookId, i = findById(store.mynotes, id);
+    return i >= 0 ? store.mynotes[i] : null;
+  }
+  function clubMeta(b) {
+    var parts = [];
+    if (b.date) parts.push('모임 ' + dateText(b.date));
+    var n = topicsOf(b.id).length;
+    if (n) parts.push('발제문 ' + n + '개');
+    if (myNoteRec(b.id)) parts.push('내 기록 있음');
+    return parts.join(' · ');
+  }
+  function renderClub() {
+    if (!$('pageClub')) return;
+    $('clubByline').textContent = WRITERS.join(' · ');
+    $('clubNo').textContent = pad(store.clubBooks.length, 3);
+    $('clubWho').hidden = !!me;
+    var wb = $('clubWhoBtns');
+    if (!wb.children.length) {
+      WRITERS.forEach(function (w) {
+        wb.appendChild(h('button', { type: 'button', onclick: function () { setMe(w); renderClub(); } }, w));
+      });
+    }
+    var body = $('clubBody');
+    body.textContent = '';
+    var next = store.clubBooks.filter(function (b) { return b.status === 'next'; })
+      .sort(function (a, b) { return (a.date || '9999') < (b.date || '9999') ? -1 : (a.date || '9999') > (b.date || '9999') ? 1 : a.createdAt - b.createdAt; });
+    var done = store.clubBooks.filter(function (b) { return b.status === 'done'; })
+      .sort(function (a, b) { return (b.date || '') < (a.date || '') ? -1 : (b.date || '') > (a.date || '') ? 1 : b.createdAt - a.createdAt; });
+    if (!store.clubBooks.length) {
+      body.appendChild(h('p', { class: 'empty' }, '아직 정한 모임 책이 없습니다.',
+        h('small', null, '아래 ‘모임 책 정하기’를 눌러 함께 읽을 첫 책을 정해 보세요.')));
+      return;
+    }
+    if (next.length) {
+      var b0 = next[0], dd = ddayText(b0.date);
+      body.appendChild(h('button', { type: 'button', class: 'club-next', onclick: function () { openClub(b0.id); } },
+        coverEl(b0, 'm'),
+        h('span', null,
+          h('span', { class: 'eyebrow' }, '다음 모임 책'),
+          h('b', null, b0.title),
+          b0.author ? h('span', { class: 'who-a' }, b0.author) : null,
+          h('span', { class: 'when' }, b0.date ? '모임 ' + dayText(b0.date) : '모임 날짜를 아직 정하지 않았습니다', dd ? h('span', { class: 'dday' }, dd) : null),
+          h('span', { class: 'when' }, clubMeta(b0).replace(/^모임 [^·]*·? ?/, '') || '아직 올린 발제문이 없습니다'))));
+    }
+    var sec = function (title, list) {
+      if (!list.length) return;
+      var s2 = h('section', { class: 'club-sec' }, h('h2', null, title, h('span', null, list.length + '권')));
+      list.forEach(function (b) {
+        s2.appendChild(h('button', { type: 'button', class: 'club-item', onclick: function () { openClub(b.id); } },
+          coverEl(b),
+          h('span', null, h('b', null, b.title), h('small', null, [b.author, clubMeta(b)].filter(Boolean).join(' · ')))));
+      });
+      body.appendChild(s2);
+    };
+    sec('다음 책', next.slice(1));
+    sec('함께 읽은 책', done);
+  }
+
+  // 모임 책 정하기·고치기
+  var editingClubId = null, clubStatus = 'next', clubThumb = '', clubIsbn = '', clubPublisher = '', cSeekSeq = 0, cSeekTimer;
+  function setClubStatus(v) {
+    clubStatus = v === 'done' ? 'done' : 'next';
+    Array.prototype.forEach.call($('cStatusSeg').children, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-st') === clubStatus ? 'true' : 'false');
+    });
+  }
+  function openClubBookSheet(b) {
+    closeSheets();
+    editingClubId = b ? b.id : null;
+    $('clubBookSheetTitle').textContent = b ? '모임 책 고치기' : '모임 책 정하기';
+    $('cSeek').hidden = !!b;
+    $('cq').value = ''; $('cResults').hidden = true; $('cResults').textContent = ''; $('cStatus').hidden = true;
+    $('cTitle').value = b ? b.title : '';
+    $('cAuthor').value = b ? b.author : '';
+    $('cDate').value = b ? b.date : '';
+    clubThumb = b ? b.thumb : ''; clubIsbn = b ? b.isbn : ''; clubPublisher = b ? b.publisher : '';
+    setClubStatus(b ? b.status : 'next');
+    $('cDeleteBtn').hidden = !b;
+    disarm($('cDeleteBtn'));
+    $('clubBookSheet').showModal();
+    $('clubBookSheet').querySelector('.sheet-body').scrollTop = 0;
+  }
+  function cSetStatus(msg) { $('cStatus').hidden = !msg; $('cStatus').textContent = msg || ''; }
+  function findClubBooks() {
+    var q = $('cq').value.trim();
+    clearTimeout(cSeekTimer);
+    if (!q) { cSeekSeq += 1; $('cResults').hidden = true; cSetStatus(''); return; }
+    var digits = q.replace(/[^0-9Xx]/g, '');
+    var isIsbn = /^[\d\s\-Xx]+$/.test(q) && (digits.length === 13 || digits.length === 10);
+    var seq = ++cSeekSeq;
+    cSetStatus('찾는 중입니다.');
+    searchAll(q, isIsbn).then(function (r) {
+      if (seq !== cSeekSeq) return;
+      var items = rankBooks(r.list, q), ul = $('cResults');
+      ul.textContent = '';
+      if (!items.length) { ul.hidden = true; cSetStatus('찾은 책이 없습니다. 아래 칸에 직접 적어도 됩니다.'); return; }
+      cSetStatus(items.length + '권을 찾았습니다. 모임 책을 고르세요.');
+      items.forEach(function (it) {
+        var sub = [it.author, it.publisher].filter(Boolean).join(', ');
+        ul.appendChild(h('li', null, h('button', { type: 'button', onclick: function () {
+          $('cTitle').value = it.title; $('cAuthor').value = it.author;
+          clubThumb = it.thumb; clubIsbn = it.isbn; clubPublisher = it.publisher;
+          ul.hidden = true; cSetStatus('‘' + it.title + '’을 골랐습니다.');
+          $('cDate').focus();
+        } }, coverEl(it, 'xs'), h('span', null, h('strong', null, it.title), sub ? h('small', null, sub) : null))));
+      });
+      ul.hidden = false;
+    }).catch(function () {
+      if (seq !== cSeekSeq) return;
+      cSetStatus('책 정보를 불러오지 못했습니다. 아래 칸에 직접 적어 주세요.');
+    });
+  }
+  function submitClubBook(e) {
+    e.preventDefault();
+    var title = $('cTitle').value.trim();
+    if (!title) { toast('책 제목을 적어 주세요.'); $('cTitle').focus(); return; }
+    var idx = editingClubId ? findById(store.clubBooks, editingClubId) : -1;
+    var prev = idx >= 0 ? store.clubBooks[idx] : null;
+    var b = cleanClubBook({
+      id: prev ? prev.id : newId('c'), title: title, author: $('cAuthor').value, publisher: clubPublisher,
+      isbn: clubIsbn, thumb: clubThumb, date: $('cDate').value, status: clubStatus,
+      by: prev ? prev.by : me, createdAt: prev ? prev.createdAt : Date.now(), updatedAt: Date.now()
+    });
+    if (prev) store.clubBooks[idx] = b; else store.clubBooks.push(b);
+    save();
+    queue({ type: 'clubbook', action: 'upsert', record: b });
+    $('clubBookSheet').close();
+    renderClub();
+    toast(prev ? '모임 책을 고쳤습니다.' : '‘' + b.title + '’을 모임 책장에 꽂았습니다.');
+  }
+  function deleteClubBook() {
+    var id = editingClubId;
+    store.clubBooks = store.clubBooks.filter(function (b) { return b.id !== id; });
+    topicsOf(id).forEach(function (t) { queue({ type: 'topic', action: 'delete', id: t.id }); });
+    store.topics = store.topics.filter(function (t) { return t.bookId !== id; });
+    store.mynotes.filter(function (n) { return n.bookId === id; }).forEach(function (n) {
+      queue({ type: 'mynote', action: 'delete', id: n.id, writer: n.writer });
+    });
+    store.mynotes = store.mynotes.filter(function (n) { return n.bookId !== id; });
+    save();
+    queue({ type: 'clubbook', action: 'delete', id: id });
+    $('clubBookSheet').close();
+    renderClub();
+    toast('모임 책을 지웠습니다. 그 책의 발제문과 내 기록도 함께 지웠습니다.');
+  }
+
+  // 책 한 권 열기
+  var openClubId = null, clubView = 'topics';
+  function openClub(id) {
+    var i = findById(store.clubBooks, id);
+    if (i < 0) return;
+    openClubId = id;
+    closeSheets();
+    drawClubSheet();
+    $('clubSheet').showModal();
+    $('clubSheet').querySelector('.sheet-body').scrollTop = 0;
+  }
+  function drawClubSheet() {
+    var i = findById(store.clubBooks, openClubId);
+    if (i < 0) { if ($('clubSheet').open) $('clubSheet').close(); return; }
+    var b = store.clubBooks[i];
+    $('clubSheetTitle').textContent = b.status === 'next' ? '다음 모임 책' : '함께 읽은 책';
+    var head = $('clubHead');
+    head.textContent = '';
+    var dd = b.status === 'next' ? ddayText(b.date) : '';
+    head.appendChild(coverEl(b, 'm'));
+    head.appendChild(h('div', null,
+      h('b', null, b.title),
+      h('small', null, [b.author, b.publisher].filter(Boolean).join(', ')),
+      h('small', null, (b.date ? '모임 ' + dayText(b.date) : '모임 날짜 미정') + (dd ? ' · ' + dd : '') + (b.by ? ' · ' + b.by + iGa(b.by) + ' 정함' : '')),
+      h('div', { class: 'acts' },
+        h('button', { type: 'button', class: 'text-btn', onclick: function () { openClubBookSheet(b); } }, '책 정보 고치기'),
+        h('button', { type: 'button', class: 'text-btn', onclick: function () {
+          var c = cleanClubBook(b); c.status = b.status === 'next' ? 'done' : 'next'; c.updatedAt = Date.now();
+          store.clubBooks[i] = c; save(); queue({ type: 'clubbook', action: 'upsert', record: c });
+          renderClub(); drawClubSheet();
+          toast(c.status === 'done' ? '‘함께 읽은 책’으로 옮겼습니다.' : '‘다음 책’으로 옮겼습니다.');
+        } }, b.status === 'next' ? '함께 읽은 책으로 옮기기' : '다음 책으로 되돌리기'))));
+    Array.prototype.forEach.call($('clubSeg').children, function (x) {
+      x.setAttribute('aria-pressed', x.getAttribute('data-cv') === clubView ? 'true' : 'false');
+    });
+    $('clubTopics').hidden = clubView !== 'topics';
+    $('clubMine').hidden = clubView !== 'mine';
+    drawTopics(b);
+    if (clubView === 'mine') drawMine(b);
+  }
+  function drawTopics(b) {
+    var ul = $('topicList');
+    ul.textContent = '';
+    var list = topicsOf(b.id);
+    if (!list.length) ul.appendChild(h('li', { class: 'sheet-note', style: 'margin:0' }, '아직 올린 발제문이 없습니다.'));
+    list.forEach(function (t) {
+      var acts = null;
+      if (me && t.writer === me) {
+        var del = h('button', { type: 'button', class: 'text-btn' }, '지우기');
+        del.addEventListener('click', function () { armOrGo(del, function () {
+          store.topics = store.topics.filter(function (x) { return x.id !== t.id; });
+          save(); queue({ type: 'topic', action: 'delete', id: t.id });
+          drawClubSheet(); renderClub(); toast('발제문을 지웠습니다.');
+        }); });
+        acts = h('div', { class: 'acts' }, del);
+      }
+      ul.appendChild(h('li', { class: 'topic' },
+        h('div', { class: 'tw' }, t.writer + '의 발제', h('small', null, shortTime(t.createdAt))),
+        h('p', null, t.text), acts));
+    });
+    $('topicLabel').textContent = me ? me + '의 발제문' : '내 발제문';
+  }
+  function saveTopic() {
+    if (!me) { toast('설정 맨 위에서 이 휴대폰 주인을 먼저 골라 주세요.'); return; }
+    var text = $('topicText').value;
+    if (!text.trim()) { toast('발제문을 적어 주세요.'); $('topicText').focus(); return; }
+    var t = cleanTopic({ id: newId('q'), bookId: openClubId, writer: me, text: text, createdAt: Date.now() });
+    store.topics.push(t);
+    save();
+    queue({ type: 'topic', action: 'upsert', record: t });
+    $('topicText').value = '';
+    drawClubSheet(); renderClub();
+    toast(sync.url ? '발제문을 올렸습니다. ' + otherOf(me) + '도 볼 수 있습니다.' : '발제문을 올렸습니다. 시트에 연결해야 ' + otherOf(me) + '에게 보입니다.');
+  }
+
+  /* ---------- 내 기록 (이 앱에서는 쓴 사람에게만 보인다) ---------- */
+  function drawMine(b) {
+    var box = $('clubMine');
+    box.textContent = '';
+    if (!me) {
+      box.appendChild(h('p', { class: 'sheet-note' }, '설정 맨 위 ‘이 휴대폰은 누구 것인가요’에서 이름을 먼저 골라 주세요.'));
+      return;
+    }
+    var rec = myNoteRec(b.id);
+    var ops = cleanOps(rec ? rec.ops : '');
+    var field = function (key, label, ph) {
+      var ta = h('textarea', { 'data-k': key, placeholder: ph || '' });
+      ta.value = rec ? rec[key] : '';
+      return h('div', { class: 'mine-field' }, h('label', null, label), ta);
+    };
+    box.appendChild(h('p', { class: 'sheet-note', style: 'margin-top:4px' }, '모임에서 들은 이야기와 내 생각을 남겨요. 앱에서는 ' + otherOf(me) + '에게 보이지 않습니다.'));
+    box.appendChild(field('quote', '인상 깊은 구절', '책에서 마음에 남은 한 줄'));
+    var tps = topicsOf(b.id);
+    if (tps.length) {
+      box.appendChild(h('p', { class: 'sheet-note', style: 'margin:16px 0 0' }, '발제별 내 정리 — 발제마다 나온 이야기와 내 생각을 적어요.'));
+      tps.forEach(function (t) {
+        var ta = h('textarea', { 'data-op': t.id, placeholder: '이 발제에서 나온 이야기, 각자의 의견' });
+        ta.value = ops[t.id] || '';
+        box.appendChild(h('div', { class: 'mine-field' },
+          h('label', null, t.writer + '의 발제: ', h('q', null, t.text.length > 60 ? t.text.slice(0, 60) + '…' : t.text)), ta));
+      });
+    }
+    box.appendChild(field('others', '그 밖에 나온 이야기', '발제 밖에서 오간 이야기, 분위기 등'));
+    box.appendChild(field('mine', '내 생각 · 달라진 점', '모임 전후로 내 생각이 어떻게 움직였나요?'));
+    var saveBtn = h('button', { type: 'button', class: 'btn-main' }, '내 기록 저장');
+    saveBtn.addEventListener('click', function () { saveMine(b, box); });
+    box.appendChild(h('div', { class: 'actions', style: 'margin-top:16px' }, saveBtn));
+    box.appendChild(h('p', { class: 'letter-meta' }, rec ? '마지막 저장 ' + shortTime(rec.updatedAt) : '아직 저장하지 않았습니다.'));
+  }
+  function saveMine(b, box) {
+    var id = 'mn_' + me + '_' + b.id, i = findById(store.mynotes, id);
+    var prevOps = cleanOps(i >= 0 ? store.mynotes[i].ops : '');
+    var data = { id: id, writer: me, bookId: b.id, ops: {}, updatedAt: Date.now() };
+    Array.prototype.forEach.call(box.querySelectorAll('textarea[data-k]'), function (ta) { data[ta.getAttribute('data-k')] = ta.value; });
+    Array.prototype.forEach.call(box.querySelectorAll('textarea[data-op]'), function (ta) { data.ops[ta.getAttribute('data-op')] = ta.value; });
+    // 지금 화면에 없는(지워진) 발제의 정리도 잃지 않게 이어 붙인다
+    Object.keys(prevOps).forEach(function (k) { if (!(k in data.ops)) data.ops[k] = prevOps[k]; });
+    var rec = cleanMyNote(data);
+    if (!rec) {
+      if (i >= 0) {
+        store.mynotes.splice(i, 1); save();
+        queue({ type: 'mynote', action: 'delete', id: id, writer: me });
+        renderClub(); toast('빈 기록이라 지웠습니다.');
+      } else toast('적은 내용이 없습니다.');
+      return;
+    }
+    if (i >= 0) store.mynotes[i] = rec; else store.mynotes.push(rec);
+    save();
+    queue({ type: 'mynote', action: 'upsert', record: rec });
+    renderClub();
+    var meta = box.querySelector('.letter-meta');
+    if (meta) meta.textContent = '마지막 저장 ' + shortTime(rec.updatedAt);
+    toast('내 기록을 저장했습니다.');
   }
 
   /* ---------- 임시저장 (이 휴대폰에만) ---------- */
@@ -4061,6 +4704,13 @@ body[data-page="letters"] #writers{display:none}
       hsv.h = Math.min(359.9, Number(this.value) || 0);
       commitColor(hsvToHex(hsv.h, hsv.s, hsv.v));
     });
+    $('poetryPreset').addEventListener('click', function () {
+      if (!window.confirm('‘' + writer + '’의 독서·일기·편지 색상을 시집 테마로 변경할까요? 기록 내용과 상대의 색상은 그대로 유지됩니다.')) return;
+      store.themes[writer] = cloneTheme(DEFAULT_THEME);
+      hsv = hexToHsv(store.themes[writer][pick_.page][pick_.key]);
+      applyTheme(); drawPicker(); save(); queue(themeOp(writer));
+      toast('시집 표지 테마를 적용했습니다.');
+    });
     $('resetColor').addEventListener('click', function () {
       setColor(DEFAULT_THEME[pick_.page][pick_.key]);
     });
@@ -4099,7 +4749,7 @@ body[data-page="letters"] #writers{display:none}
   }
 
   /* ---------- 구글 시트와 맞추기 ---------- */
-  var oldScript = false, oldScriptWarned = false, lettersOld = false;
+  var oldScript = false, oldScriptWarned = false, lettersOld = false, clubOld = false;
   var serverInfo = null;       // 마지막으로 시트에서 받은 상태(점검용)
   var lastBeat = 0;
   var syncing = false, syncAgain = false, syncState = 'idle', syncTimer, settingsPushed = false, themesPushed = false;
@@ -4119,6 +4769,9 @@ body[data-page="letters"] #writers{display:none}
     store.diary.forEach(function (d) { ops.push({ type: 'diary', action: 'upsert', record: d }); });
     store.notes.forEach(function (n) { ops.push({ type: 'note', action: 'upsert', record: n }); });
     store.letters.forEach(function (l) { ops.push({ type: 'letter', action: 'upsert', record: l }); });
+    store.clubBooks.forEach(function (b) { ops.push({ type: 'clubbook', action: 'upsert', record: b }); });
+    store.topics.forEach(function (t) { ops.push({ type: 'topic', action: 'upsert', record: t }); });
+    store.mynotes.forEach(function (n) { ops.push({ type: 'mynote', action: 'upsert', record: n }); });
     return ops;
   }
 
@@ -4132,9 +4785,6 @@ body[data-page="letters"] #writers{display:none}
     });
     WRITERS.forEach(function (w) {
       if (typeof v['diaryTitle_' + w] === 'string') store.diaryTitles[w] = str(v['diaryTitle_' + w], 40);
-      if (v['font_' + w]) {
-        try { store.fonts[w] = cleanFonts(typeof v['font_' + w] === 'string' ? JSON.parse(v['font_' + w]) : v['font_' + w]); } catch (e) {}
-      }
     });
     if (!v.title) return false;
     store.title = str(v.title, 40);
@@ -4146,11 +4796,11 @@ body[data-page="letters"] #writers{display:none}
   function applyLocal(op) {
     if (!op) return;
     if (op.type === 'settings') { adoptSettings(op.value); return; }
-    var name = op.type === 'book' ? 'books' : op.type === 'diary' ? 'diary' : op.type === 'note' ? 'notes' : op.type === 'letter' ? 'letters' : '';
+    var name = { book: 'books', diary: 'diary', note: 'notes', letter: 'letters', clubbook: 'clubBooks', topic: 'topics', mynote: 'mynotes' }[op.type] || '';
     if (!name) return;
     if (op.action === 'upsert') {
-      var rec = name === 'books' ? cleanBook(op.record) : name === 'diary' ? cleanDiary(op.record)
-        : name === 'notes' ? cleanNote(op.record) : cleanLetter(op.record);
+      var clean = { books: cleanBook, diary: cleanDiary, notes: cleanNote, letters: cleanLetter, clubBooks: cleanClubBook, topics: cleanTopic, mynotes: cleanMyNote }[name];
+      var rec = clean(op.record);
       if (!rec) return;
       var i = findById(store[name], rec.id);
       if (i >= 0) store[name][i] = rec; else store[name].push(rec);
@@ -4191,7 +4841,12 @@ body[data-page="letters"] #writers{display:none}
       if (Array.isArray(d.notes)) adoptNotes(d.notes);
       // 예전 Apps Script는 편지를 모르므로, 그때는 휴대폰에 있는 편지를 그대로 둔다.
       if (Array.isArray(d.letters)) adoptKept('letter', 'letters', cleanLetter, d.letters);
+      // 예전 Apps Script는 독서모임을 모르므로, 그때는 휴대폰에 있는 것을 그대로 둔다.
+      if (Array.isArray(d.clubBooks)) adoptKept('clubbook', 'clubBooks', cleanClubBook, d.clubBooks);
+      if (Array.isArray(d.topics)) adoptKept('topic', 'topics', cleanTopic, d.topics);
+      if (Array.isArray(d.mynotes)) adoptKept('mynote', 'mynotes', cleanMyNote, d.mynotes);
     }
+    clubOld = !Array.isArray(d.clubBooks);
     lettersOld = !Array.isArray(d.letters);
     oldScript = !Array.isArray(d.notes);
     if (oldScript && !oldScriptWarned && store.notes.length) {
@@ -4365,6 +5020,9 @@ body[data-page="letters"] #writers{display:none}
     if (!serverInfo.hasNotes) {
       row(false, '시트의 Apps Script가 예전 판입니다.',
         '그래서 한마디가 시트에 저장되지 않고 상대에게 가지 않습니다. 새 Code.gs를 붙여 넣고 배포 관리에서 기존 배포를 ‘새 버전’으로 수정해 주세요.');
+    } else if (serverInfo.version < 8) {
+      row(false, 'Apps Script가 독서모임을 모르는 예전 판입니다.',
+        '모임 책장·발제문·내 기록이 시트에 저장되지 않아 상대에게 가지 않습니다. 새 Code.gs를 붙여 넣고 배포 관리에서 ‘새 버전’으로 수정해 주세요.');
     } else if (serverInfo.version < 7) {
       row(false, 'Apps Script가 예전 판입니다.',
         '새 Code.gs를 붙여 넣고 배포 관리에서 ‘새 버전’으로 수정해야 편지와 알림(메일·푸시)이 제대로 갑니다.');
@@ -4475,7 +5133,8 @@ body[data-page="letters"] #writers{display:none}
     var text = JSON.stringify({
       app: 'dokseo-note', version: 3,
       title: store.title, byline: store.byline, sign: store.sign, themes: store.themes, diaryTitles: store.diaryTitles, fonts: store.fonts,
-      books: store.books, diary: store.diary, notes: store.notes, letters: store.letters, photo: photo
+      books: store.books, diary: store.diary, notes: store.notes, letters: store.letters,
+      clubBooks: store.clubBooks, topics: store.topics, mynotes: store.mynotes, photo: photo
     }, null, 2);
     var file;
     try { file = new File([text], name, { type: 'application/json' }); } catch (e) { file = null; }
@@ -4517,6 +5176,12 @@ body[data-page="letters"] #writers{display:none}
         (Array.isArray(d.letters) ? d.letters : []).map(cleanLetter).filter(Boolean).forEach(function (x) {
           var op = { type: 'letter', action: 'upsert', record: x };
           applyLocal(op); queue(op);
+        });
+        [['clubBooks', 'clubbook', cleanClubBook], ['topics', 'topic', cleanTopic], ['mynotes', 'mynote', cleanMyNote]].forEach(function (k) {
+          (Array.isArray(d[k[0]]) ? d[k[0]] : []).map(k[2]).filter(Boolean).forEach(function (x) {
+            var op = { type: k[1], action: 'upsert', record: x };
+            applyLocal(op); queue(op);
+          });
         });
         if (d.themes || d.theme) {
           store.themes = cleanThemes(d.themes, d.theme);
@@ -4561,6 +5226,7 @@ body[data-page="letters"] #writers{display:none}
     });
     $('addBtn').addEventListener('click', function () {
       if (page === 'letters') openWrite(null);
+      else if (page === 'club') openClubBookSheet(null);
       else if (page !== 'diary') openBookSheet(null);
       else openDiarySheet(todayEntry());
     });
@@ -4647,6 +5313,23 @@ body[data-page="letters"] #writers{display:none}
     });
     $('letterDelBtn').addEventListener('click', function () { armOrGo(this, deleteLetter); });
     $('letterImgBtn').addEventListener('click', saveLetterImage);
+    $('clubBookForm').addEventListener('submit', submitClubBook);
+    $('cDeleteBtn').addEventListener('click', function () { armOrGo(this, deleteClubBook); });
+    $('cSeekBtn').addEventListener('click', findClubBooks);
+    $('cq').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); findClubBooks(); } });
+    ['input', 'compositionend', 'keyup'].forEach(function (n) {
+      $('cq').addEventListener(n, function () {
+        clearTimeout(cSeekTimer);
+        if ($('cq').value.trim().length >= 2) cSeekTimer = setTimeout(findClubBooks, 500);
+      });
+    });
+    Array.prototype.forEach.call($('cStatusSeg').children, function (b) {
+      b.addEventListener('click', function () { setClubStatus(b.getAttribute('data-st')); });
+    });
+    Array.prototype.forEach.call($('clubSeg').children, function (b) {
+      b.addEventListener('click', function () { clubView = b.getAttribute('data-cv'); drawClubSheet(); });
+    });
+    $('topicSave').addEventListener('click', saveTopic);
     $('diaryDraftBtn').addEventListener('click', saveDiaryDraft);
     $('writeDraftBtn').addEventListener('click', saveLetterDraft);
     $('diaryImgBtn').addEventListener('click', diaryFormImage);
