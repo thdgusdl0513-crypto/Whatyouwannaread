@@ -934,6 +934,33 @@ dialog.sheet::backdrop{background:#1d304c66}
 @media(max-width:389px){.tabs{padding-left:10px;padding-right:10px}.tabs-in{gap:3px}.poetry-brand{gap:5px}.poetry-brand b{font-size:16px}.poetry-brand .brand-mark{font-size:21px}.poetry-brand small{font-size:9px}.tab-side{gap:5px}.tab-side button{font-size:10px}.paper{padding:18px 17px 24px}.head h1 button{font-size:calc(23px * var(--ts,1))}.entry{grid-template-columns:60px minmax(0,1fr);padding:12px;gap:12px}.entry .cover{width:60px}.stat-sec{padding:12px}.tile,.tile:first-child{padding:10px 6px}}
 @media(prefers-reduced-motion:no-preference){.tab,.entry,.bar button,.writers button,.club-item{transition:background-color .18s,box-shadow .18s}.entry:hover,.club-item:hover{box-shadow:0 4px 13px #243e5825}.bar button:hover{filter:brightness(1.06)}}
 
+
+/* 모바일 상단 안전 영역 + 시트 연결 전용 도구 모음 */
+@media (max-width:999px){
+  .tabs{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));padding-bottom:8px;overflow:visible}
+  .tabs-in{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto;gap:6px;overflow:visible;width:100%;max-width:780px}
+  .poetry-brand{display:none}
+  .tab{grid-row:1;min-width:0;min-height:46px;padding:5px 1px;gap:2px;font-size:clamp(11px,3.2vw,13px)}
+  .tab .tab-emoji{font-size:17px}
+  .tab-side{grid-row:2;grid-column:1/-1;justify-self:stretch;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:7px;margin:0;padding:6px 0 0;border-top:1px solid color-mix(in srgb,var(--frame-ink) 24%,transparent)}
+  .tab-side button,.tab-side button.bell{width:100%;height:44px;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:4px 5px;font-family:var(--sans);font-size:12px;font-weight:700;line-height:1.3;white-space:nowrap;text-decoration:none;opacity:1;background:var(--paper-hi);color:var(--ink);border:1px solid var(--rule);border-radius:7px}
+  .tab-side #syncBtn::before{content:'☁';font-size:16px;color:var(--red)}
+  .tab-side button[data-settings]::before{content:'⚙';font-size:15px}
+  .tab-side button.bell::after{content:'알림';font-size:12px}
+  .tab-side .bell svg{width:16px;height:16px;flex:none}
+  .tab-side .bell i{top:2px;right:3px;box-shadow:none}
+  .alarm{top:calc(125px + env(safe-area-inset-top,0px))}
+  body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:999px) and (display-mode:standalone) and (orientation:portrait){
+  .tabs{padding-top:calc(8px + max(48px,env(safe-area-inset-top,0px)))}
+  .alarm{top:calc(125px + max(48px,env(safe-area-inset-top,0px)))}
+}
+@media (min-width:700px) and (max-width:999px){
+  .tab{flex-direction:row;gap:6px;font-size:14px}
+  .tab-side{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
 </style>
 </head>
 <body data-page="books">
@@ -1563,7 +1590,7 @@ dialog.sheet::backdrop{background:#1d304c66}
 (function () {
   'use strict';
 
-  var VERSION = '12월 9일 · 시집 표지 에디션';
+  var VERSION = '12월 9일 · 시집 표지 에디션 (모바일 연결 개선)';
   var KEY = 'dokseo-note-v1';
   var SYNC_KEY = KEY + '-sync';
   var PAGE_KEY = KEY + '-page';
