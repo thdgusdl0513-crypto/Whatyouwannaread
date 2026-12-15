@@ -3626,7 +3626,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
         wb.appendChild(h('button', { type: 'button', onclick: function () { setMe(w); setPage('talk', true); } }, w));
       });
     }
-    $('talkByline').textContent = WRITERS.join(' · ') + '가 나누는 이야기';
+    $('talkByline').textContent = WRITERS[0] + wa(WRITERS[0]) + ' ' + WRITERS[1] + iGa(WRITERS[1]) + ' 나누는 이야기';
     var list = store.talks.slice().sort(function (a, b) { return talkLastAt(b) - talkLastAt(a); });
     var unTotal = 0;
     list.forEach(function (t) { unTotal += talkUnread(t); });
