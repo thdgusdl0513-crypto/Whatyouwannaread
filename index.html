@@ -1424,13 +1424,8 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
       </div>
       <div id="fbFields">
         <div class="field">
-          <label for="fbConfig">Firebase 설정 또는 연결 코드</label>
-          <textarea id="fbConfig" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false"
-            placeholder="Firebase 콘솔의 const firebaseConfig = { … } 를 통째로 붙여 넣거나, 상대가 보내 준 연결 코드(DK1:…)를 붙여 넣으세요."></textarea>
-        </div>
-        <div class="field">
-          <label for="fbEmail">로그인 이메일</label>
-          <input id="fbEmail" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false">
+          <span class="label">누구인가요</span>
+          <div class="who" id="fbWho" role="group" aria-label="누구인가요"></div>
         </div>
       </div>
       <div class="field" id="urlField" hidden>
@@ -1440,8 +1435,21 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
       <div class="field">
         <label for="sPass">비밀번호</label>
         <input id="sPass" type="password" autocomplete="current-password">
-        <p class="hint" id="sPassHint">Firebase Authentication에 만든 두 사람 공용 계정의 비밀번호입니다.</p>
+        <p class="hint" id="sPassHint">두 사람이 함께 정한 비밀번호입니다.</p>
       </div>
+      <details class="fb-more" id="fbAdv">
+      <summary>다른 Firebase 프로젝트 쓰기 (고급)</summary>
+      <div class="field">
+        <label for="fbConfig">Firebase 설정 또는 연결 코드</label>
+        <textarea id="fbConfig" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false"
+          placeholder="다른 Firebase 프로젝트를 쓸 때만: 콘솔의 const firebaseConfig = { … } 또는 연결 코드(DK1:…)"></textarea>
+      </div>
+      <div class="field">
+        <label for="fbEmail">로그인 이메일</label>
+        <input id="fbEmail" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false">
+      </div>
+      <p class="hint">비워 두면 우리 프로젝트(whatyouwannaread)에 연결합니다.</p>
+      </details>
       <details class="fb-more" id="fbMore">
         <summary>시트 백업 · 메일 알림 · AI 정리 (선택)</summary>
         <div class="field">
@@ -1456,7 +1464,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
           <label for="fbAiUrl">AI 정리 주소 (Vercel)</label>
           <input id="fbAiUrl" type="url" inputmode="url" placeholder="https://내프로젝트.vercel.app" autocomplete="off" autocapitalize="off" spellcheck="false">
         </div>
-        <p class="hint">시트 백업 주소를 적으면 기록 사본이 시트에 쌓이고, 메일·푸시 알림도 시트가 보냅니다. 한 휴대폰에서 적으면 다른 휴대폰에도 저절로 들어갑니다.</p>
+        <p class="hint">여기는 <b>한 사람만 한 번</b> 적으면 됩니다. 들어가면 다른 휴대폰에도 저절로 채워지니, 상대는 비워 둔 채 이름과 비밀번호만 적으세요. 시트 백업 주소를 적으면 기록 사본이 시트에 쌓이고 메일·푸시 알림도 시트가 보냅니다.</p>
       </details>
       <p class="sheet-error" id="syncError" hidden></p>
       <div class="actions">
@@ -1590,7 +1598,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
         <dt>임시저장</dt>
         <dd>일기나 편지를 쓰다가 ‘임시저장’을 누르면 저장되지 않은 채로 남겨 둘 수 있습니다. 하루 일기와 편지 장 표지의 ‘임시저장한 일기’, ‘임시저장한 편지’를 누르면 모아 보고, 이어 쓰거나 이미지로 저장하거나 지울 수 있습니다. 임시저장한 글은 이 휴대폰에만 남습니다.</dd>
         <dt>Firebase 연결</dt>
-        <dd>‘연결’ 단추에서 Firebase를 고르고, Firebase 콘솔의 firebaseConfig, 공용 로그인 이메일과 비밀번호를 적습니다. 바뀐 것은 곧바로 두 휴대폰에 보입니다. 연결한 뒤 연결 점검의 ‘연결 코드 복사’를 눌러 상대에게 보내면, 상대는 그 코드와 비밀번호만 적으면 됩니다.</dd>
+        <dd>위쪽 ‘연결’ 단추에서 Firebase를 고르고, 내 이름을 누른 뒤 두 사람이 함께 정한 비밀번호를 적으면 됩니다. 바뀐 것은 곧바로 두 휴대폰에 보입니다.</dd>
         <dt>이야기</dt>
         <dd>같이 나누고 싶은 게 생기면 ‘이야기’ 장에서 ‘새 이야기 꺼내기’로 주제를 던지세요. 주제마다 대화방이 생기고, 메신저처럼 바로바로 말을 주고받습니다. 상대가 말을 보내면 ‘이야기’ 탭에 빨간 점이 뜹니다. 대화방의 ‘내 정리’에는 나만 보는 정리를 남길 수 있고, ‘AI로 정리’를 누르면 대화를 읽고 초안을 써 줍니다(Vercel 저장소에 연결했을 때).</dd>
         <dt>모임</dt>
@@ -1838,7 +1846,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
 (function () {
   'use strict';
 
-  var VERSION = '12월 15일 · 시집 표지 에디션 (Firebase)';
+  var VERSION = '12월 15일 · 시집 표지 에디션 (Firebase 간편 연결)';
   var KEY = 'dokseo-note-v1';
   var SYNC_KEY = KEY + '-sync';
   var PAGE_KEY = KEY + '-page';
@@ -5514,6 +5522,37 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
   // 기록 하나가 문서 하나: dk_<종류>/<기록 ID> = { r: 기록, u: 서버 시각, d: 지움 표시 }
   // 설정은 dk_meta/settings 문서 하나. 바뀐 것만 받도록 u(서버 시각)를 기억해 둔다.
   var FB_VER = '10.12.2';
+  // 우리 프로젝트: 이름과 비밀번호만 적으면 여기에 연결한다 (이 설정은 비밀이 아니고, 규칙과 비밀번호가 기록을 지킨다)
+  var FB_HOME = {
+    config: {
+      apiKey: 'AIzaSyCZ3B3Qwf-2_c7dROBlv8T9QDURPxEnPw0',
+      authDomain: 'whatyouwannaread-76326.firebaseapp.com',
+      projectId: 'whatyouwannaread-76326',
+      storageBucket: 'whatyouwannaread-76326.firebasestorage.app',
+      messagingSenderId: '99111659970',
+      appId: '1:99111659970:web:9bcd7cf3cc58edc9428e5b'
+    },
+    email: 'book@song.com'
+  };
+  function fbIsHome() { return !!(sync.fb && sync.fb.config && sync.fb.config.projectId === FB_HOME.config.projectId && sync.fb.email === FB_HOME.email); }
+  var fbWhoPick = '';
+  function roOf(name) {
+    var c = String(name).charCodeAt(String(name).length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return '(으)로';
+    var j = (c - 0xAC00) % 28;
+    return j === 0 || j === 8 ? '로' : '으로';
+  }
+  function drawFbWho() {
+    var box = $('fbWho');
+    if (!box.children.length) {
+      WRITERS.forEach(function (w) {
+        box.appendChild(h('button', { type: 'button', 'data-who': w, onclick: function () { fbWhoPick = w; drawFbWho(); } }, w));
+      });
+    }
+    Array.prototype.forEach.call(box.children, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-who') === fbWhoPick ? 'true' : 'false');
+    });
+  }
   var FB_TYPES = ['book', 'diary', 'note', 'letter', 'clubbook', 'topic', 'mynote', 'talk', 'talkmsg', 'talknote'];
   var fb = null, fbSettings = {}, fbQueue = [], fbTimer, fbLastErr = null, fbSettingsNew = false;
   function fbMods() {
@@ -6044,19 +6083,25 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
     });
     $('fbFields').hidden = syncMode !== 'fb';
     $('fbMore').hidden = syncMode !== 'fb';
+    $('fbAdv').hidden = syncMode !== 'fb';
     $('urlField').hidden = syncMode !== 'url';
     $('sPassHint').textContent = syncMode === 'fb'
-      ? 'Firebase Authentication에 만든 두 사람 공용 계정의 비밀번호입니다.'
+      ? '두 사람이 함께 정한 비밀번호입니다.'
       : 'Vercel 환경변수 APP_PASSWORD(시트에 바로 연결할 때는 Apps Script의 PASSWORD)와 같아야 합니다.';
-    $('syncGoBtn').textContent = syncMode === 'fb' ? (isFirebase() ? 'Firebase와 맞추기' : 'Firebase에 연결하기')
+    $('syncGoBtn').textContent = syncMode === 'fb' ? (isFirebase() ? 'Firebase와 맞추기' : '들어가기')
       : !sync.url || isFirebase() ? '연결하기' : isVercel() ? '저장소와 맞추기' : '시트와 맞추기';
   }
   function openSyncSheet() {
     closeSheets();
+    $('syncSheetTitle').textContent = sync.url ? '저장소 연결' : '들어가기';
     $('sUrl').value = isFirebase() ? '' : sync.url;
     $('sPass').value = sync.password;
-    $('fbConfig').value = isFirebase() && sync.fb ? fbConnCode() : '';
-    $('fbEmail').value = sync.fb ? sync.fb.email : '';
+    var custom = isFirebase() && sync.fb && !fbIsHome();
+    $('fbConfig').value = custom ? fbConnCode() : '';
+    $('fbEmail').value = custom ? sync.fb.email : '';
+    $('fbAdv').open = !!custom;
+    fbWhoPick = me || '';
+    drawFbWho();
     var gs = /script\.google\.com/.test(sync.url);
     $('fbSheetUrl').value = isFirebase() ? (fbSettings.backupUrl || '') : gs ? sync.url : '';
     $('fbSheetPw').value = isFirebase() ? (fbSettings.backupPw || '') : gs ? sync.password : '';
@@ -6073,7 +6118,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
       note = 'Firebase(' + sync.url.slice(9) + ')에 연결되어 있습니다. 바뀐 것은 곧바로 두 휴대폰에 함께 보입니다.' +
         (sync.outbox.length ? ' 아직 보내지 못한 기록이 ' + sync.outbox.length + '건 있습니다.' : '');
     } else if (!sync.url) {
-      note = 'Vercel 저장소 주소(https://내프로젝트.vercel.app)나 구글 시트 Apps Script 웹앱 주소와 비밀번호를 적어 주세요. 주소는 이 휴대폰에만 기억합니다.';
+      note = '이름을 고르고 두 사람이 함께 정한 비밀번호를 적으면 연결됩니다.';
     } else {
       note = (isVercel() ? 'Vercel 저장소에 연결되어 있습니다. 바뀐 것은 몇 초 안에 두 휴대폰에 함께 보입니다.' : '구글 시트에 연결되어 있습니다. Vercel 저장소로 옮기려면 아래 주소를 Vercel 주소로 바꿔 주세요.') +
         (sync.last ? ' 마지막으로 맞춘 때는 ' + timeText(sync.last) + '입니다.' : '') +
@@ -6107,8 +6152,9 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
     }
     if (serverInfo.backend === 'firebase') {
       row(fbLastErr ? false : true, 'Firebase(' + sync.url.slice(9) + ')에 연결되어 있습니다.',
-        fbLastErr ? fbErrText(fbLastErr.code, fbLastErr.detail) : '로그인: ' + (sync.fb && sync.fb.email) + ' · 바뀐 것은 곧바로 두 휴대폰에 보입니다.');
-      var codeLi = h('li', null, h('i', null, '·'), h('div', null, '상대 휴대폰 연결',
+        fbLastErr ? fbErrText(fbLastErr.code, fbLastErr.detail) : (fbIsHome() ? '' : '로그인: ' + (sync.fb && sync.fb.email) + ' · ') + '바뀐 것은 곧바로 두 휴대폰에 보입니다.');
+      var codeLi = fbIsHome() ? h('li', null, h('i', null, '·'), h('div', null, '상대 휴대폰 연결',
+        h('small', null, '상대는 새로 고침한 뒤 ‘연결’에서 이름을 고르고 같은 비밀번호만 적으면 됩니다.'))) : h('li', null, h('i', null, '·'), h('div', null, '상대 휴대폰 연결',
         h('small', null, '아래 단추로 연결 코드를 복사해 보내면, 상대는 연결 창에 그 코드와 비밀번호만 적으면 됩니다.'),
         h('button', { type: 'button', class: 'text-btn', onclick: function () {
           var c = fbConnCode();
@@ -6202,9 +6248,11 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
     var err = $('syncError');
     var bad = function (msg, el) { err.textContent = msg; err.hidden = false; if (el) el.focus(); };
     err.hidden = true;
-    var parsed = parseFbInput($('fbConfig').value);
-    if (!parsed) return bad('Firebase 설정을 읽지 못했습니다. 콘솔의 firebaseConfig { … } 부분을 통째로 붙여 넣거나, 연결 코드(DK1:…)를 붙여 넣어 주세요.', $('fbConfig'));
-    var email = $('fbEmail').value.trim() || parsed.email;
+    if (!fbWhoPick) return bad('이름을 골라 주세요.');
+    var raw = $('fbConfig').value.trim();
+    var parsed = raw ? parseFbInput(raw) : { config: FB_HOME.config, email: FB_HOME.email };
+    if (!parsed) return bad('Firebase 설정을 읽지 못했습니다. 콘솔의 firebaseConfig { … } 부분을 통째로 붙여 넣거나, 연결 코드(DK1:…)를 붙여 넣어 주세요. 우리 프로젝트를 쓰면 이 칸은 비워 두세요.', $('fbConfig'));
+    var email = $('fbEmail').value.trim() || parsed.email || (parsed.config.projectId === FB_HOME.config.projectId ? FB_HOME.email : '');
     if (!MAIL_RE.test(email)) return bad('로그인 이메일을 적어 주세요.', $('fbEmail'));
     var pass = $('sPass').value;
     if (!pass) return bad('비밀번호를 적어 주세요.', $('sPass'));
@@ -6258,7 +6306,8 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
       setSyncMode('fb');
       if (r.ok) {
         $('syncSheet').close();
-        toast('Firebase에 연결했습니다.');
+        if (fbWhoPick && fbWhoPick !== me) setMe(fbWhoPick);
+        toast(fbWhoPick + roOf(fbWhoPick) + ' 들어왔습니다. 다음부터는 저절로 들어갑니다.');
         return;
       }
       if (fresh) {
@@ -6275,7 +6324,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
     });
   }
   function fbErrText(code, detail) {
-    return code === 'password' ? '이메일이나 비밀번호가 맞지 않습니다. Firebase 콘솔 Authentication > Users에 만든 계정인지 확인해 주세요.'
+    return code === 'password' ? '비밀번호가 맞지 않습니다.'
       : code === 'authoff' ? 'Firebase 콘솔 Authentication > Sign-in method에서 ‘이메일/비밀번호’를 켜 주세요.'
       : code === 'rules' ? 'Firestore 규칙이 막고 있습니다. 규칙의 이메일이 로그인 이메일과 같은지 확인하고 ‘게시’를 눌러 주세요.'
       : code === 'config' ? 'Firebase 설정이 맞지 않습니다. 콘솔의 프로젝트 설정 > 내 앱에서 firebaseConfig를 다시 복사해 주세요.'
@@ -6530,6 +6579,8 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
 
     // 열 때, 다시 돌아올 때, 인터넷이 돌아올 때 시트와 맞춘다.
     if (sync.url) syncNow();
+    // 아직 어디에도 연결하지 않았으면 처음 열 때 바로 '들어가기' 창을 띄운다 (한 번 들어가면 다음부터는 저절로 들어간다)
+    else setTimeout(function () { if (!sync.url && !document.querySelector('dialog[open]')) openSyncSheet(); }, 350);
     window.addEventListener('online', function () { syncNow(); });
     // 앱이 열려 있는 동안 새 소식을 확인한다. 대화방을 열어 두면 자주, 아니면 가끔.
     setInterval(function () {
