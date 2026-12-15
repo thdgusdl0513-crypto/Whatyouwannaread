@@ -758,6 +758,12 @@ dialog#talkSheet .sheet-head h2{min-width:0;overflow:hidden;text-overflow:ellips
 .ai-box{margin-top:12px;padding:14px;background:var(--paper-hi);border-left:3px solid var(--note-to,var(--red));border-radius:2px}
 .ai-box pre{margin:0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-family:var(--body-font,var(--serif));font-weight:700;font-size:14.5px;line-height:1.7;color:var(--ink)}
 .ai-box .actions{margin-top:10px}
+.talk-sub .text-btn{margin-left:6px;font-size:11.5px}
+.talk-editbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px;border-top:1px solid var(--rule);background:var(--paper-hi);font-size:12.5px;font-weight:700;color:var(--ink)}
+.bub .acts{display:flex;gap:12px;margin-top:3px}
+.bub .acts button{border:0;background:none;padding:2px 4px;font-size:12px;text-decoration:underline;color:var(--ink-soft)}
+.bub .acts button.warn{color:#c8402c}
+.bub time .ed{margin-left:3px}
 /* 편지 인쇄: 인쇄할 때는 쪽 그림만 한 장에 하나씩 */
 #printArea{display:none}
 @media print{
@@ -1735,12 +1741,16 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
     <h2 id="talkSheetTitle">이야기</h2>
     <button type="button" class="sheet-close" data-close>닫기</button>
   </div>
-  <p class="talk-sub" id="talkSub"></p>
+  <p class="talk-sub"><span id="talkSub"></span> <button type="button" class="text-btn" id="talkRetitle">주제 고치기</button></p>
   <div class="seg2" id="talkSeg" role="group" aria-label="보기">
     <button type="button" data-tv="chat" aria-pressed="true">대화</button>
     <button type="button" data-tv="note" aria-pressed="false">내 정리</button>
   </div>
   <div class="talk-msgs" id="talkMsgs" aria-live="polite"></div>
+  <div class="talk-editbar" id="talkEditBar" hidden>
+    <span>✎ 내 말을 고치는 중입니다</span>
+    <button type="button" class="text-btn" id="talkEditCancel">그만두기</button>
+  </div>
   <form class="talk-compose" id="talkCompose" novalidate>
     <textarea id="talkInput" rows="1" maxlength="2000" placeholder="말 보내기" aria-label="보낼 말" enterkeyhint="send"></textarea>
     <button type="submit" id="talkSend">보내기</button>
@@ -1846,7 +1856,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
 (function () {
   'use strict';
 
-  var VERSION = '12월 15일 · 시집 표지 에디션 (Firebase 간편 연결 · 시트 가져오기)';
+  var VERSION = '12월 15일 · 시집 표지 에디션 (이야기 고치기)';
   var KEY = 'dokseo-note-v1';
   var SYNC_KEY = KEY + '-sync';
   var PAGE_KEY = KEY + '-page';
@@ -2357,7 +2367,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
     if (!text.trim() || !talkId) return null;
     var created = Number(m.createdAt) || Date.now();
     return { id: str(m.id, 40) || newId('m'), talkId: talkId, writer: WRITERS.indexOf(m.writer) !== -1 ? m.writer : WRITERS[0],
-      text: text, createdAt: created, updatedAt: Number(m.updatedAt) || created };
+      text: text, createdAt: created, updatedAt: Number(m.updatedAt) || created, edited: Number(m.edited) || 0 };
   }
   function cleanTalkNote(n) {
     if (!n || typeof n !== 'object') return null;
@@ -3682,6 +3692,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
   function openTalk(id) {
     if (findById(store.talks, id) < 0) return;
     closeSheets();
+    if (talkEditId) stopTalkEdit();
     openTalkId = id;
     talkView = 'chat';
     talkDrawn = '';
@@ -3709,6 +3720,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
     });
     $('talkMsgs').hidden = talkView !== 'chat';
     $('talkCompose').hidden = talkView !== 'chat';
+    $('talkEditBar').hidden = talkView !== 'chat' || !talkEditId;
     $('talkNote').hidden = talkView !== 'note';
     if (talkView === 'chat') drawTalkMsgs(t, ms);
     if (talkView === 'note' && full) drawTalkNote(t);
@@ -3724,7 +3736,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
   }
   function drawTalkMsgs(t, ms) {
     var pend = pendingIds();
-    var sig = ms.map(function (m) { return m.id + (pend[m.id] ? '*' : ''); }).join(',') + '|' + (sync.url ? 1 : 0) + '|' + talkArmed;
+    var sig = ms.map(function (m) { return m.id + ':' + m.updatedAt + (pend[m.id] ? '*' : ''); }).join(',') + '|' + (sync.url ? 1 : 0) + '|' + talkArmed + '|' + talkEditId;
     if (sig === talkDrawn) return;
     var box = $('talkMsgs');
     var nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
@@ -3739,7 +3751,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
       var d = new Date(m.createdAt), day = d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.';
       if (day !== lastDay) { box.appendChild(h('div', { class: 'talk-day' }, day + ' ' + '일월화수목금토'.charAt(d.getDay()) + '요일')); lastDay = day; lastWho = ''; }
       var mine = me && m.writer === me;
-      var time = pend[m.id] ? '보내는 중' : pad(d.getHours(), 2) + ':' + pad(d.getMinutes(), 2);
+      var time = pend[m.id] ? '보내는 중' : pad(d.getHours(), 2) + ':' + pad(d.getMinutes(), 2) + (m.edited ? ' · 고침' : '');
       var p_ = h('p', null, m.text);
       var bub = h('div', { class: 'bub' + (mine ? ' mine' : ''), 'data-msg': m.id },
         !mine && m.writer !== lastWho ? h('span', { class: 'who' }, m.writer) : null,
@@ -3747,14 +3759,20 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
       if (mine) {
         p_.addEventListener('click', function () { talkArmed = talkArmed === m.id ? '' : m.id; talkDrawn = ''; refreshTalkRoom(); });
         if (talkArmed === m.id) {
-          var del = h('button', { type: 'button', class: 'del' }, '이 말 지우기');
+          var fix = h('button', { type: 'button' }, '고치기');
+          fix.addEventListener('click', function () { startTalkEdit(m); });
+          var del = h('button', { type: 'button', class: 'warn' }, '지우기');
           del.addEventListener('click', function () {
-            store.talkMsgs = store.talkMsgs.filter(function (x) { return x.id !== m.id; });
-            sync.outbox = sync.outbox.filter(function (op) { return !(op && op.type === 'talkmsg' && op.record && op.record.id === m.id); });
-            save(); queue({ type: 'talkmsg', action: 'delete', id: m.id }); syncSoon();
-            talkArmed = ''; talkDrawn = ''; refreshTalkRoom(); renderTalks();
+            armOrGo(del, function () {
+              store.talkMsgs = store.talkMsgs.filter(function (x) { return x.id !== m.id; });
+              sync.outbox = sync.outbox.filter(function (op) { return !(op && op.type === 'talkmsg' && op.record && op.record.id === m.id); });
+              if (talkEditId === m.id) stopTalkEdit();
+              save(); queue({ type: 'talkmsg', action: 'delete', id: m.id }); syncSoon();
+              talkArmed = ''; talkDrawn = ''; refreshTalkRoom(); renderTalks();
+              toast('말을 지웠습니다. ' + otherOf(me) + '의 화면에서도 사라집니다.');
+            });
           });
-          bub.appendChild(del);
+          bub.appendChild(h('div', { class: 'acts' }, fix, del));
         }
       }
       box.appendChild(bub);
@@ -3780,9 +3798,67 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
     dlg.style.bottom = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)) + 'px';
     if (talkView === 'chat' && document.activeElement === $('talkInput')) scrollTalkBottom();
   }
+  // 내 말 고치기
+  var talkEditId = '';
+  function startTalkEdit(m) {
+    talkEditId = m.id;
+    talkArmed = '';
+    talkDrawn = '';
+    $('talkInput').value = m.text;
+    $('talkEditBar').hidden = false;
+    $('talkSend').textContent = '고치기';
+    refreshTalkRoom();
+    growTalkInput();
+    var ta = $('talkInput');
+    ta.focus();
+    try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {}
+  }
+  function stopTalkEdit() {
+    talkEditId = '';
+    $('talkEditBar').hidden = true;
+    $('talkSend').textContent = '보내기';
+    $('talkInput').value = (openTalkId && talkDrafts[openTalkId]) || '';
+    growTalkInput();
+    talkDrawn = '';
+  }
+  function saveTalkEdit() {
+    var i = findById(store.talkMsgs, talkEditId), text = $('talkInput').value;
+    if (i < 0) { stopTalkEdit(); toast('이 말은 이미 지워졌습니다.'); return; }
+    if (!text.trim()) { toast('고친 말이 비어 있습니다. 지우려면 말을 눌러 ‘지우기’를 고르세요.'); return; }
+    var old = store.talkMsgs[i];
+    if (text.replace(/\s+$/, '') === old.text) { stopTalkEdit(); return; }
+    var m = cleanTalkMsg({ id: old.id, talkId: old.talkId, writer: old.writer, text: text, createdAt: old.createdAt, updatedAt: Date.now(), edited: Date.now() });
+    store.talkMsgs[i] = m;
+    save();
+    queue({ type: 'talkmsg', action: 'upsert', record: m });
+    syncSoon();
+    stopTalkEdit();
+    refreshTalkRoom();
+    renderTalks();
+    toast('고쳤습니다. ' + otherOf(me) + '의 화면에도 고친 말로 보입니다.');
+  }
+  function retitleTalk() {
+    var i = findById(store.talks, openTalkId);
+    if (i < 0) return;
+    var t = store.talks[i];
+    var v = window.prompt('주제를 고쳐 주세요.', t.title);
+    if (v == null) return;
+    v = v.trim();
+    if (!v) { toast('주제가 비어 있습니다.'); return; }
+    if (v === t.title) return;
+    var nt = cleanTalk({ id: t.id, title: v, by: t.by, createdAt: t.createdAt, updatedAt: Date.now() });
+    store.talks[i] = nt;
+    save();
+    queue({ type: 'talk', action: 'upsert', record: nt });
+    syncSoon();
+    refreshTalkRoom();
+    renderTalks();
+    toast('주제를 고쳤습니다.');
+  }
   function sendTalk(e) {
     if (e) e.preventDefault();
     if (!me) { toast('먼저 이 휴대폰 주인을 골라 주세요.'); return; }
+    if (talkEditId) { saveTalkEdit(); return; }
     var ta = $('talkInput'), text = ta.value;
     if (!text.trim()) { ta.focus(); return; }
     var m = cleanTalkMsg({ id: newId('m'), talkId: openTalkId, writer: me, text: text, createdAt: Date.now() });
@@ -6692,11 +6768,13 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
     });
     $('topicSave').addEventListener('click', saveTopic);
     $('talkNewForm').addEventListener('submit', submitTalkNew);
+    $('talkEditCancel').addEventListener('click', function () { stopTalkEdit(); refreshTalkRoom(); });
+    $('talkRetitle').addEventListener('click', retitleTalk);
     $('talkCompose').addEventListener('submit', sendTalk);
     ['input', 'compositionend', 'keyup'].forEach(function (n) {
       $('talkInput').addEventListener(n, function () {
         growTalkInput();
-        if (openTalkId) { if ($('talkInput').value) talkDrafts[openTalkId] = $('talkInput').value; else delete talkDrafts[openTalkId]; saveTalkDrafts(); }
+        if (openTalkId && !talkEditId) { if ($('talkInput').value) talkDrafts[openTalkId] = $('talkInput').value; else delete talkDrafts[openTalkId]; saveTalkDrafts(); }
       });
     });
     // 컴퓨터에서는 Enter로 보내고 Shift+Enter로 줄을 바꾼다 (휴대폰은 보내기 단추)
@@ -6717,6 +6795,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
     $('talkDelBtn').addEventListener('click', function () { armOrGo(this, deleteTalk); });
     $('talkSheet').addEventListener('close', function () {
       $('talkSheet').style.height = ''; $('talkSheet').style.bottom = '';
+      if (talkEditId) stopTalkEdit();
       openTalkId = null; talkArmed = '';
       renderTalks();
     });
