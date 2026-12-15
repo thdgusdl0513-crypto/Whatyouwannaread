@@ -5559,9 +5559,14 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
   }
   var FB_TYPES = ['book', 'diary', 'note', 'letter', 'clubbook', 'topic', 'mynote', 'talk', 'talkmsg', 'talknote'];
   var fb = null, fbSettings = {}, fbQueue = [], fbTimer, fbLastErr = null, fbSettingsNew = false;
+  var fbLoadTry = 0;
   function fbMods() {
-    var base = 'https://www.gstatic.com/firebasejs/' + FB_VER + '/firebase-';
-    return Promise.all([import(base + 'app.js'), import(base + 'auth.js'), import(base + 'firestore.js')]);
+    // 한 번 실패하면 브라우저가 실패를 기억하므로, 다시 할 때는 주소 끝을 바꿔 새로 받는다
+    var base = 'https://www.gstatic.com/firebasejs/' + FB_VER + '/firebase-', q = fbLoadTry ? '?r=' + fbLoadTry : '';
+    fbLoadTry += 1;
+    return Promise.all([import(base + 'app.js' + q), import(base + 'auth.js' + q), import(base + 'firestore.js' + q)]).catch(function (e) {
+      var err = new Error('sdk'); err.code = 'sdk'; err.cause = e; throw err;
+    });
   }
   function fbTimeout(p, ms, what) {
     return new Promise(function (resolve, reject) {
@@ -5638,6 +5643,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
     if (/permission-denied|insufficient permissions/i.test(c)) return 'rules';
     if (/operation-not-allowed|configuration-not-found/.test(c)) return 'authoff';
     if (/api-key|invalid-api-key|app\/|config|project/.test(c)) return 'config';
+    if (c === 'sdk' || /dynamically imported module|Importing a module script failed|error loading dynamically/i.test(c)) return 'sdk';
     if (/too-many-requests/.test(c)) return 'many';
     if (/not-found/.test(c)) return 'nodb';
     return 'network';
@@ -6391,6 +6397,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
       : code === 'config' ? 'Firebase 설정이 맞지 않습니다. 콘솔의 프로젝트 설정 > 내 앱에서 firebaseConfig를 다시 복사해 주세요.'
       : code === 'nodb' ? 'Firestore 데이터베이스가 아직 없습니다. 콘솔에서 Firestore Database > 데이터베이스 만들기를 해 주세요.'
       : code === 'many' ? '로그인을 너무 여러 번 시도했습니다. 잠시 뒤 다시 해 주세요.'
+      : code === 'sdk' ? 'Firebase 프로그램을 내려받지 못했습니다. 앱 주소(…github.io 또는 …vercel.app)를 Safari나 Chrome으로 열어 주세요. 미리보기 창이나 내려받은 파일을 바로 열면 연결되지 않습니다. 광고 차단 앱을 쓰고 있다면 이 주소는 꺼 주세요.'
       : code === 'busy' ? '지금 맞추는 중입니다. 잠시 뒤 다시 눌러 주세요.'
       : 'Firebase에 닿지 못했습니다. 인터넷 연결을 확인해 주세요.' + (detail ? ' (' + String(detail).slice(0, 60) + ')' : '');
   }
