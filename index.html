@@ -1846,7 +1846,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
 (function () {
   'use strict';
 
-  var VERSION = '12월 15일 · 시집 표지 에디션 (Firebase 간편 연결)';
+  var VERSION = '12월 15일 · 시집 표지 에디션 (Firebase 간편 연결 · 시트 가져오기)';
   var KEY = 'dokseo-note-v1';
   var SYNC_KEY = KEY + '-sync';
   var PAGE_KEY = KEY + '-page';
@@ -2164,6 +2164,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
         sync.fbSince = s.fbSince && typeof s.fbSince === 'object' ? s.fbSince : {};
         sync.fbMigrate = !!s.fbMigrate;
         sync.fbCarry = s.fbCarry || null;
+        sync.fbImported = String(s.fbImported || '');
         sync.backlog = Array.isArray(s.backlog) ? s.backlog : [];
         sync.backupAt = Number(s.backupAt) || 0;
         sync.backupErr = String(s.backupErr || '');
@@ -5532,7 +5533,10 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
       messagingSenderId: '99111659970',
       appId: '1:99111659970:web:9bcd7cf3cc58edc9428e5b'
     },
-    email: 'book@song.com'
+    email: 'book@song.com',
+    // 우리 시트(Apps Script) 주소를 여기에 넣어 두면, 아무도 적지 않아도 시트 기록을 가져오고 백업한다
+    sheetUrl: '',
+    sheetPw: '0000'
   };
   function fbIsHome() { return !!(sync.fb && sync.fb.config && sync.fb.config.projectId === FB_HOME.config.projectId && sync.fb.email === FB_HOME.email); }
   var fbWhoPick = '';
@@ -5664,6 +5668,11 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
       });
       var moved = migrateDefaults();
       if (!v.title || moved) sync.outbox.push(settingsOp());
+      if (!v.backupUrl && fbIsHome() && FB_HOME.sheetUrl) {
+        fbSettings.backupUrl = FB_HOME.sheetUrl;
+        fbSettings.backupPw = FB_HOME.sheetPw;
+        sync.outbox.push({ type: 'settings', action: 'set', value: { backupUrl: FB_HOME.sheetUrl, backupPw: FB_HOME.sheetPw } });
+      }
       var carry = sync.fbCarry || {};
       Object.keys(carry).forEach(function (k) { if (!v[k] && carry[k]) push[k] = carry[k]; });
       if (Object.keys(push).length) sync.outbox.push({ type: 'settings', action: 'set', value: push });
@@ -5687,6 +5696,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
     save();
     if (!syncing) syncState = 'ok';
     if (sync.outbox.length) syncSoon();
+    if (fbSettings.backupUrl && sync.fbImported !== sync.url && !importing) setTimeout(function () { importFromSheet(true); }, 300);
     render();
     if ($('setSheet').open) drawPicker();
     if ($('syncSheet').open) drawDiag();
@@ -5779,7 +5789,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
     if (!isFirebase() || !fbSettings.backupUrl) return;
     var list = [];
     ops.forEach(function (op) {
-      if (!op) return;
+      if (!op || op._nb) return;   // 시트에서 가져온 것은 시트로 되돌려 보내지 않는다
       if (op.type === 'settings' && op.value) {
         var v = {}, any = false;
         Object.keys(op.value).forEach(function (k) { if (!BACKUP_HIDE[k]) { v[k] = op.value[k]; any = true; } });
@@ -5789,6 +5799,51 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
       list.push(op);
     });
     sync.backlog = (sync.backlog || []).concat(list).slice(-3000);
+  }
+  // 시트에 있던 기록 가져오기: 이 휴대폰과 Firebase에 없는 기록만 올린다 (덮어쓰지 않음)
+  var importing = false;
+  function importFromSheet(quiet) {
+    var url = fbSettings.backupUrl;
+    if (!isFirebase() || !url) { if (!quiet) toast('먼저 ‘시트 백업 주소’와 비밀번호를 적고 맞춰 주세요.'); return Promise.resolve(-1); }
+    if (importing) return Promise.resolve(-1);
+    importing = true;
+    if (!quiet) toast('시트에서 기록을 가져오는 중입니다. 10초쯤 걸립니다.');
+    return postTo(url, { password: fbSettings.backupPw || '', ops: [] }).then(function (d) {
+      if (!d || !d.ok) throw new Error(d && d.error === 'password' ? '시트 비밀번호가 맞지 않습니다.' : '시트가 답하지 않습니다.');
+      var n = 0;
+      var map = [['books', 'book', cleanBook], ['diary', 'diary', cleanDiary], ['notes', 'note', cleanNote], ['letters', 'letter', cleanLetter],
+        ['clubBooks', 'clubbook', cleanClubBook], ['topics', 'topic', cleanTopic], ['mynotes', 'mynote', cleanMyNote],
+        ['talks', 'talk', cleanTalk], ['talkMsgs', 'talkmsg', cleanTalkMsg], ['talkNotes', 'talknote', cleanTalkNote]];
+      map.forEach(function (m) {
+        (Array.isArray(d[m[0]]) ? d[m[0]] : []).map(m[2]).filter(Boolean).forEach(function (rec) {
+          if (findById(store[m[0]], rec.id) >= 0) return;
+          var op = { type: m[1], action: 'upsert', record: rec, _nb: true };
+          applyLocal(op);
+          sync.outbox.push(op);
+          n++;
+        });
+      });
+      var st = d.settings || {}, put = {};
+      Object.keys(st).forEach(function (k) {
+        if (/^(seen_|notifyLog$|backup|import|sheetVersion$)/.test(k)) return;
+        if (st[k] !== '' && (fbSettings[k] === undefined || fbSettings[k] === '')) put[k] = st[k];
+      });
+      if (Object.keys(put).length) {
+        var op2 = { type: 'settings', action: 'set', value: put, _nb: true };
+        sync.outbox.push(op2);
+        adoptSettings(put);
+      }
+      sync.fbImported = sync.url;
+      saveSync();
+      save();
+      render();
+      if (sync.outbox.length) syncSoon();
+      if (!quiet || n) toast(n ? '시트에 있던 기록 ' + n + '개를 가져왔습니다.' : '시트에 있던 기록이 이미 모두 들어와 있습니다.');
+      return n;
+    }).catch(function (e) {
+      if (!quiet) toast('가져오지 못했습니다. ' + ((e && e.message) || ''));
+      return -1;
+    }).then(function (n) { importing = false; if ($('syncSheet').open) drawDiag(); return n; });
   }
   var backingUp = false;
   function flushBackup() {
@@ -6163,6 +6218,11 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
           else window.prompt('연결 코드', c);
         } }, '연결 코드 복사')));
       ul.appendChild(codeLi);
+      if (fbSettings.backupUrl) {
+        ul.appendChild(h('li', null, h('i', null, '·'), h('div', null, '시트에 있던 예전 기록',
+          h('small', null, '시트에는 있는데 앱에 안 보이는 기록이 있으면 눌러 주세요. 앱에 없는 것만 가져오고, 있는 것은 덮어쓰지 않습니다.'),
+          h('button', { type: 'button', class: 'text-btn', onclick: function () { importFromSheet(false); } }, importing ? '가져오는 중…' : '시트에서 가져오기'))));
+      }
       if (!fbSettings.backupUrl) {
         row(null, '시트 백업이 꺼져 있습니다.', '연결 창의 ‘시트 백업’에 Apps Script 주소를 적으면 시트에 사본이 쌓이고 메일·푸시 알림이 갑니다.');
       } else if (sync.backupErr) {
@@ -6269,6 +6329,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
       if (!mm) return bad('AI 정리 주소는 https://내프로젝트.vercel.app 처럼 적어 주세요.', $('fbAiUrl'));
       au = 'https://' + mm[1].toLowerCase();
     }
+    if (!su && !known.backupUrl && /script\.google\.com/.test(sync.url)) { su = sync.url; sp = sync.password; }
     if (su !== (known.backupUrl || '') || (su && sp !== (known.backupPw || ''))) { extra.backupUrl = su; extra.backupPw = su ? sp : ''; }
     if (au !== (known.aiUrl || '')) extra.aiUrl = au;
 
