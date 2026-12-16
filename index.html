@@ -759,7 +759,12 @@ dialog#talkSheet .sheet-head h2{min-width:0;overflow:hidden;text-overflow:ellips
 .ai-box pre{margin:0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-family:var(--body-font,var(--serif));font-weight:700;font-size:14.5px;line-height:1.7;color:var(--ink)}
 .ai-box .actions{margin-top:10px}
 .talk-sub .text-btn{margin-left:6px;font-size:11.5px}
-.talk-card{position:relative}
+.talk-card{position:relative;min-width:0;max-width:100%}
+.talks{grid-template-columns:minmax(0,1fr)}
+.talks > *{min-width:0}
+.talk-item{min-width:0;max-width:100%;overflow:hidden}
+.talk-item .tt,.talk-item .last,.talk-item small{min-width:0;max-width:100%}
+.talk-item .tt b{min-width:0;overflow-wrap:anywhere}
 .talk-card .talk-item{padding-bottom:40px}
 .talk-acts{position:absolute;right:16px;bottom:12px;display:flex;gap:14px}
 .talk-acts button{border:0;background:none;padding:4px 2px;font-size:12px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
@@ -1861,7 +1866,7 @@ dialog#talkSheet .sheet-head{margin-bottom:10px}
 (function () {
   'use strict';
 
-  var VERSION = '12월 15일 · 시집 표지 에디션 (주제 고치기·지우기)';
+  var VERSION = '12월 16일 · 시집 표지 에디션 (이야기 카드 폭 맞춤)';
   var KEY = 'dokseo-note-v1';
   var SYNC_KEY = KEY + '-sync';
   var PAGE_KEY = KEY + '-page';
